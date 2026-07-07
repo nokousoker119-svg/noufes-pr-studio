@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脳フェス広報スタジオ｜文章＆画像メーカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFDE3B;
+  --yellow-soft:#FFF6CC;
+  --ink:#231815;
+  --paper:#FFFFFF;
+  --gray:#8A8580;
+  --line:#E8E3DC;
+  --radius:18px;
+  --tap:44px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  color:var(--ink);background:#FDFBF7;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img,canvas{max-width:100%}
+button,input,textarea,select{font:inherit}
+button{touch-action:manipulation}
+header{
+  background:var(--paper);border-bottom:3px solid var(--ink);
+  padding:clamp(10px,2.8vw,14px) max(16px,env(safe-area-inset-left));
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:50;
+}
+header img{height:clamp(38px,8vw,52px);width:auto;flex:0 0 auto}
+header .t{min-width:0}
+header .t h1{
+  font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+  font-size:22px;line-height:1.2;letter-spacing:0;
+}
+header .t p{font-size:12px;color:var(--gray);line-height:1.45;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(12px,3.5vw,24px)}
+nav.tabs{
+  display:flex;gap:8px;margin:0 0 18px;padding:0 0 8px;
+  flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  font-family:inherit;font-weight:700;font-size:14px;color:var(--ink);
+  background:var(--paper);border:2px solid var(--ink);border-radius:999px;
+  padding:9px clamp(14px,3.8vw,18px);cursor:pointer;transition:.15s;
+  flex:0 0 auto;min-height:var(--tap);scroll-snap-align:start;
+}
+nav.tabs button.on{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+section.panel{display:none}
+section.panel.on{display:block}
+.card{
+  background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);
+  padding:clamp(14px,3.6vw,22px);margin-bottom:clamp(12px,3vw,18px);
+}
+.card h2{
+  font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+  font-size:18px;line-height:1.35;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.card h2 .badge{
+  background:var(--yellow);border:2px solid var(--ink);border-radius:8px;
+  font-size:12px;padding:1px 8px;white-space:nowrap;
+}
+label.f{display:block;font-size:13px;font-weight:700;line-height:1.45;margin:12px 0 4px}
+label.f small{display:inline-block;font-weight:500;color:var(--gray);margin-left:6px}
+input[type=text],textarea,select{
+  width:100%;font-size:16px;color:var(--ink);
+  border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;
+  min-height:46px;
+}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,222,59,.45)}
+textarea{resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.btn{
+  font-family:inherit;font-weight:800;font-size:15px;color:var(--ink);
+  background:var(--yellow);border:2px solid var(--ink);border-radius:14px;
+  padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.12s;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;min-height:var(--tap);
+}
+.btn:focus-visible,nav.tabs button:focus-visible,.swrow .sw:focus-visible{outline:3px solid rgba(255,222,59,.95);outline-offset:2px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sub{background:#fff;font-weight:700;font-size:13px;padding:8px 14px;box-shadow:2px 2px 0 var(--ink)}
+.btn.big{width:100%;font-size:17px;padding:15px;margin-top:16px}
+.out{margin-top:18px}
+.out .sns{
+  border:2px solid var(--ink);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;background:#fff;
+}
+.out .sns .head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--yellow-soft);border-bottom:2px solid var(--ink);padding:10px 14px;flex-wrap:wrap;
+}
+.out .sns .head b{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:15px}
+.out .sns .head .cnt{font-size:12px;color:var(--gray)}
+.out .sns .head .cnt.over{color:#C0392B;font-weight:700}
+.out .sns .bts{display:flex;gap:6px;flex-wrap:wrap}
+.out .sns textarea{border:none;border-radius:0;padding:14px;font-size:15px;min-height:clamp(180px,38vh,260px);width:100%}
+.note{font-size:12px;color:var(--gray);margin-top:6px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:#fff;font-size:14px;font-weight:700;
+  padding:10px 22px;border-radius:999px;transition:.25s;z-index:99;opacity:0;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+/* 画像タブ */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:18px;align-items:start}
+.studio-preview{position:sticky;top:88px;min-width:0}
+.swrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.swrow .sw{
+  border:2px solid var(--line);border-radius:12px;padding:7px 13px;background:#fff;
+  font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);
+  min-height:40px;line-height:1.35;text-align:center;
+}
+.swrow .sw.on{border-color:var(--ink);background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.bgrid .bg{
+  aspect-ratio:1;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;
+  background-size:cover;background-position:center;position:relative;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center;padding:4px;
+}
+.bgrid .bg.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--yellow)}
+.cvbox{
+  border:2px solid var(--ink);border-radius:var(--radius);
+  background:repeating-conic-gradient(#f3f0ea 0 25%,#fff 0 50%) 0 0/22px 22px;
+  padding:clamp(8px,2vw,12px);margin-top:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+#cv{width:auto;height:auto;max-width:100%;display:block;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(35,24,21,.08)}
+#cv.draggable{cursor:grab;touch-action:none}
+#cv.dragging{cursor:grabbing}
+.posrow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.posrow .poslabel{font-size:13px;font-weight:700}
+.posrow .poshint{font-size:12px;color:var(--gray)}
+.posrow .zoomlabel{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;flex:1 1 200px;min-width:160px}
+.posrow input[type=range]{flex:1;accent-color:var(--ink);height:26px}
+.posrow.disabled{opacity:.45;pointer-events:none}
+.dlrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+/* 素材庫 */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lib .item{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.lib .item .th{aspect-ratio:4/3;background-size:cover;background-position:center;background-color:#faf7f0}
+.lib .item .th.contain{background-size:contain;background-repeat:no-repeat}
+.lib .item .nm{font-size:12px;font-weight:700;padding:8px 10px 2px}
+.lib .item a{display:block;font-size:12px;font-weight:700;color:var(--ink);padding:2px 10px 10px}
+.howto ol{padding-left:22px}
+.howto li{margin-bottom:10px;font-size:14px}
+.howto .rule{background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
+footer{padding:26px 16px 40px;text-align:center;font-size:12px;color:var(--gray)}
+#imgModal{
+  display:none;position:fixed;inset:0;background:rgba(35,24,21,.85);z-index:200;
+  padding:20px;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+}
+#imgModal.on{display:flex}
+#imgModal img{max-width:92vw;max-height:70vh;border-radius:10px;background:#fff}
+#imgModal p{color:#fff;font-size:14px;font-weight:700;text-align:center}
+@media(max-width:860px){
+  .studio{display:flex;flex-direction:column}
+  /* スマホでは編集しながら見えるよう、プレビューを先頭に */
+  .studio-preview{position:static;order:-1}
+  .studio-preview .cvbox{max-height:44vh}
+  .studio-preview #cv{max-height:calc(44vh - 20px)}
+  .grid2{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:560px){
+  body{line-height:1.65}
+  header{align-items:flex-start;padding:10px 12px;gap:10px}
+  header img{height:40px}
+  header .t h1{font-size:18px}
+  header .t p{font-size:11px}
+  .wrap{padding:12px}
+  nav.tabs{margin:0 -12px 16px;padding:0 12px 8px}
+  nav.tabs button{font-size:13px;padding:8px 14px}
+  .card{border-radius:16px}
+  .card h2{font-size:16px}
+  .out .sns .head{align-items:flex-start}
+  .out .sns .head b,.out .sns .head .cnt{width:100%}
+  .out .sns .bts{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .out .sns .bts .btn{width:100%;padding:8px 10px}
+  .swrow .sw{flex:1 1 calc(50% - 4px)}
+  #sizeRow .sw{flex-basis:100%}
+  .bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dlrow{display:grid;grid-template-columns:1fr;gap:8px}
+  .dlrow .btn{width:100%}
+  .lib{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .toast{width:calc(100% - 32px);bottom:18px;text-align:center}
+  footer{padding:22px 16px 34px;line-height:1.6}
+}
+@media(max-width:380px){
+  header .t h1{font-size:17px}
+  nav.tabs button{font-size:12px}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lib{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="assets/logo_egg.png" alt="たまご">
+  <div class="t">
+    <h1>脳フェス広報スタジオ</h1>
+    <p>広報部のための SNS文章＆画像メーカー｜脳卒中フェスティバル・NPO法人ぼこでこ</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="tabs">
+  <button class="on" data-tab="write">1. 文章をつくる</button>
+  <button data-tab="image">2. 画像をつくる</button>
+  <button data-tab="lib">3. 素材庫</button>
+  <button data-tab="howto">4. 使い方</button>
+</nav>
+
+<!-- ============ 1 文章 ============ -->
+<section class="panel on" id="p-write">
+  <div class="card">
+    <h2><span class="badge">STEP 1</span>告知の内容を入力</h2>
+    <div id="presetBar" style="display:none;background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:12px;padding:10px 12px;margin-bottom:6px">
+      <label class="f" style="margin-top:0">保存済みイベントを呼び出す<small>2回目からは選ぶだけで全部入ります</small></label>
+      <div class="dlrow" style="margin-top:0">
+        <select id="presetSel" style="flex:1 1 220px"></select>
+        <button class="btn sub" type="button" onclick="deletePreset()">この保存を削除</button>
+      </div>
+    </div>
+    <label class="f">イベントページのURLから自動入力<small>任意。イベント名・開催日・時間・場所を自動で拾います</small></label>
+    <div class="dlrow" style="margin-top:0">
+      <input type="text" id="loadUrl" placeholder="例：https://noufes.com/... を貼って「読み込む」" style="flex:1 1 220px">
+      <button class="btn sub" type="button" id="loadUrlBtn">読み込む</button>
+    </div>
+    <p class="note">公開ページのURLのみ対応（読み込みは外部の変換サービスを経由します）。拾った内容はかならず確認してください。</p>
+    <div class="grid2">
+      <div>
+        <label class="f">イベント・企画名<small>必須</small></label>
+        <input type="text" id="f-name" placeholder="例：脳卒中フェスティバル2026">
+      </div>
+      <div>
+        <label class="f">投稿の種類<small>開催までの時期で内容が変わります</small></label>
+        <select id="f-mode">
+          <option value="teaser">開催決定・第一報（半年〜1年前）</option>
+          <option value="midokoro" selected>見どころ紹介（2〜5ヶ月前）</option>
+          <option value="moushikomi">申込スタートのお知らせ</option>
+          <option value="m1">1ヶ月前（予定をおさえてもらう）</option>
+          <option value="w1">直前1週間（そっと背中を押す）</option>
+          <option value="zenjitsu">前日・当日</option>
+          <option value="orei">御礼・開催レポート</option>
+        </select>
+      </div>
+      <div>
+        <label class="f">開催日<small>曜日は自動。投稿の種類もおすすめします</small></label>
+        <input type="date" id="f-eventdate">
+      </div>
+      <div>
+        <label class="f">時間帯<small>任意</small></label>
+        <input type="text" id="f-time" placeholder="例：11:00〜17:00">
+      </div>
+      <div>
+        <label class="f">場所</label>
+        <input type="text" id="f-place" placeholder="例：○○ホール（東京都○○区）／オンライン配信あり">
+      </div>
+      <div>
+        <label class="f">申込・詳細URL</label>
+        <input type="text" id="f-url" placeholder="例：https://noufes.com/...">
+      </div>
+      <div>
+        <label class="f">対象<small>任意</small></label>
+        <input type="text" id="f-target" placeholder="例：脳卒中当事者・ご家族・リハビリ職・学生 どなたでも">
+      </div>
+    </div>
+    <label class="f">見どころ・伝えたいこと<small>タップで追加・解除。自由に書き足すのもOK。上にあるほど強調されます</small></label>
+    <div class="swrow" id="pointChips" style="margin-bottom:8px"></div>
+    <textarea id="f-points" rows="4" placeholder="例：
+車いすでも楽しめるファッションショー
+当事者と専門職が本音で語るトークセッション
+入場無料・出入り自由"></textarea>
+    <label class="f">定員・締切・特典など<small>任意</small></label>
+    <input type="text" id="f-extra" placeholder="例：先着100名／申込締切 10月5日／参加無料">
+    <button class="btn big" id="genBtn">4媒体の文章をまとめて生成する</button>
+    <p class="note">入力内容はこの端末のブラウザに自動保存されます（他の人には見えません）。</p>
+  </div>
+
+  <div class="out" id="outArea" style="display:none">
+    <div class="card" style="background:var(--yellow-soft)">
+      <h2><span class="badge">STEP 2</span>できた文章を確認 → コピー</h2>
+      <p style="font-size:13px">そのまま使ってもOK。手直しも自由です。しっくり来なければ「違うパターンにする」を押すと、押すたびに別の文章に切り替わります。<b>投稿前に日付・名称・URLの事実確認を必ず。</b></p>
+    </div>
+    <div class="sns" data-p="x">
+      <div class="head"><b>X（旧Twitter）</b><span class="cnt" id="cnt-x"></span>
+        <span class="bts"><button class="btn sub" onclick="copyText('x')">コピー</button><button class="btn sub" onclick="regen('x')">違うパターンにする</button></span>
+      </div>
+      <textarea id="t-x" oninput="countX()"></textarea>
+    </div>
+    <div class="sns" data-p="ig">
+      <div class="head"><b>Instagram</b>
+        <span class="bts"><button class="btn sub" onclick="copyText('ig')">コピー</button><button class="btn sub" onclick="regen('ig')">違うパターンにする</button></span>
+      </div>
+      <textarea id="t-ig"></textarea>
+    </div>
+    <div class="sns" data-p="yt">
+      <div class="head"><b>YouTube（タイトル案＋概要欄）</b>
+        <span class="bts"><button class="btn sub" onclick="copyText('yt')">コピー</button><button class="btn sub" onclick="regen('yt')">違うパターンにする</button></span>
+      </div>
+      <textarea id="t-yt"></textarea>
+    </div>
+    <div class="sns" data-p="line">
+      <div class="head"><b>LINE公式アカウント</b>
+        <span class="bts"><button class="btn sub" onclick="copyText('line')">コピー</button><button class="btn sub" onclick="regen('line')">違うパターンにする</button></span>
+      </div>
+      <textarea id="t-line"></textarea>
+    </div>
+    <div class="card">
+      <p style="font-size:14px;font-weight:700">つぎは画像です</p>
+      <p style="font-size:13px;margin:6px 0 12px">入力した内容が画像タブにも自動で入ります。</p>
+      <button class="btn" onclick="switchTab('image')">2. 画像をつくる へ進む</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 画像 ============ -->
+<section class="panel" id="p-image">
+  <div class="card">
+    <div class="studio">
+      <div class="studio-controls">
+        <h2><span class="badge">サイズ</span>どの媒体に使う？</h2>
+        <div class="swrow" id="sizeRow"></div>
+        <h2 style="margin-top:18px"><span class="badge">背景</span>写真をえらぶ</h2>
+        <div class="bgrid" id="bgRow"></div>
+        <div class="swrow" style="margin-top:8px">
+          <button class="sw" onclick="document.getElementById('upl').click()">＋ 自分の写真をアップロード</button>
+          <input type="file" id="upl" accept="image/*" style="display:none">
+        </div>
+        <p class="note">アップロードした写真はこの画面の中だけで使われ、どこにも送信されません。</p>
+
+        <div class="grid2" style="margin-top:6px">
+          <div>
+            <label class="f">メインコピー<small>大きく入る文字</small></label>
+            <input type="text" id="i-main" placeholder="例：脳卒中フェスティバル2026">
+          </div>
+          <div>
+            <label class="f">サブコピー<small>任意</small></label>
+            <input type="text" id="i-sub" placeholder="例：入場無料・どなたでも">
+          </div>
+          <div>
+            <label class="f">日時</label>
+            <input type="text" id="i-date" placeholder="例：10.12 MON 11:00-17:00">
+          </div>
+          <div>
+            <label class="f">場所</label>
+            <input type="text" id="i-place" placeholder="例：○○ホール">
+          </div>
+        </div>
+
+        <h2 style="margin-top:16px"><span class="badge">デザイン</span>レイアウトと色</h2>
+        <div class="swrow" id="layoutRow">
+          <button class="sw on" data-v="bottom">下帯タイプ</button>
+          <button class="sw" data-v="center">センター大文字</button>
+          <button class="sw" data-v="frame">上下帯タイプ</button>
+        </div>
+        <div class="swrow" id="themeRow">
+          <button class="sw on" data-v="yellow">黄帯×黒文字</button>
+          <button class="sw" data-v="ink">黒帯×白文字</button>
+          <button class="sw" data-v="white">白帯×黒文字</button>
+        </div>
+        <div class="swrow" id="logoRow">
+          <button class="sw on" data-v="noufes">脳フェスロゴ</button>
+          <button class="sw" data-v="egg">たまごロゴ</button>
+          <button class="sw" data-v="knock">KNOCKロゴ</button>
+          <button class="sw" data-v="none">ロゴなし</button>
+        </div>
+        <label class="f">帯にのせる飾りイラスト<small>脳フェスは脳くん、キャリアランドは絵本の子たちが合います</small></label>
+        <div class="swrow" id="decoRow">
+          <button class="sw on" data-v="none">飾りなし</button>
+          <button class="sw" data-v="noukun">脳くん</button>
+          <button class="sw" data-v="brains">跳ねる脳みそ</button>
+          <button class="sw" data-v="balloon">気球の子</button>
+          <button class="sw" data-v="run">走るおじいさん</button>
+          <button class="sw" data-v="para">パラシュート</button>
+          <button class="sw" data-v="wheel">車いすの子</button>
+        </div>
+      </div>
+
+      <div class="studio-preview">
+        <div class="cvbox"><canvas id="cv" width="1080" height="1350"></canvas></div>
+        <div class="posrow" id="posRow">
+          <span class="poslabel">写真の位置</span>
+          <span class="poshint">プレビューをドラッグして動かせます</span>
+          <label class="zoomlabel">大きさ
+            <input type="range" id="bgZoom" min="1" max="3" step="0.02" value="1">
+          </label>
+          <button class="btn sub" type="button" id="posReset">位置をリセット</button>
+        </div>
+        <div class="dlrow">
+          <button class="btn" id="dlBtn">画像をダウンロード</button>
+          <button class="btn sub" id="dlView">スマホ保存用に表示（長押しで保存）</button>
+        </div>
+        <p class="note">写真は指でドラッグ（PCはマウスでドラッグ）して位置を調整できます。「大きさ」で寄り引きも変えられます。書き出しは媒体の正規ピクセル数なので、スマホでもPCでも崩れません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 素材庫 ============ -->
+<section class="panel" id="p-lib">
+  <div class="card">
+    <h2><span class="badge">素材庫</span>いつでも使える写真・ロゴ</h2>
+    <p style="font-size:13px;margin-bottom:12px">クリック（タップ）でダウンロードできます。画像タブの背景としても選べます。</p>
+    <div class="lib" id="libGrid"></div>
+  </div>
+  <div class="card">
+    <h2><span class="badge">共有倉庫</span>みんなの素材フォルダ（Googleドライブ）</h2>
+    <p style="font-size:13px">新しい写真・チラシは共有フォルダに集めましょう。フォルダのURLを一度貼れば、次からボタンで開けます。</p>
+    <label class="f">共有フォルダのURL</label>
+    <input type="text" id="driveUrl" placeholder="例：https://drive.google.com/drive/folders/...">
+    <div class="dlrow">
+      <button class="btn sub" onclick="saveDrive()">URLを保存</button>
+      <button class="btn" onclick="openDrive()">共有フォルダを開く</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 使い方 ============ -->
+<section class="panel" id="p-howto">
+  <div class="card howto">
+    <h2><span class="badge">使い方</span>3分でわかる流れ</h2>
+    <ol>
+      <li><b>「1. 文章をつくる」</b>にイベント情報を入れて生成ボタンを押す。X・Instagram・YouTube・LINEの4種類が一度にできます。一度生成したイベントは自動で保存され、<b>2回目からは上のプルダウンで選ぶだけ</b>で全項目が入ります（リマインドや御礼の投稿も、種類を変えて生成し直すだけ）。</li>
+      <li>各枠の<b>「コピー」</b>でそのまま投稿へ。しっくり来なければ<b>「違うパターンにする」</b>を押すと、押すたびに別の文章が出ます。</li>
+      <li><b>「2. 画像をつくる」</b>で媒体サイズと背景写真を選び、<b>「画像をダウンロード」</b>。iPhoneでうまく保存できないときは「スマホ保存用に表示」から長押し保存。</li>
+      <li>新しい写真やチラシは<b>「3. 素材庫」</b>の共有フォルダに集めて、みんなで使い回しましょう。</li>
+    </ol>
+    <div class="rule">
+      <b>投稿前チェック（脳フェス広報部ルール）</b><br>
+      1. 日付・会場・名称・URLは正しい？（思い込み投稿がいちばん危険）<br>
+      2. 写真に写っている人の掲載OKは取れている？<br>
+      3. X・Instagram・YouTubeの文面に装飾絵文字を足しすぎない（LINEのみ1〜3個までOK）<br>
+      4. 申込リンクは実際にタップして開くか確認した？
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+<div id="imgModal" onclick="this.classList.remove('on')">
+  <p>画像を長押し →「写真に追加」で保存できます（タップで閉じる）</p>
+  <img id="modalImg" alt="生成画像">
+</div>
+
+<footer>脳フェス広報スタジオ｜NPO法人ぼこでこ・一般社団法人脳フェス実行委員会<br>入力データは端末内にのみ保存されます</footer>
+
+<script>
+/* ---------- 共通 ---------- */
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+function switchTab(name){
+  document.querySelectorAll('nav.tabs button').forEach(b=>{
+    const on=b.dataset.tab===name;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  document.querySelectorAll('section.panel').forEach(p=>{
+    const on=p.id==='p-'+name;
+    p.classList.toggle('on',on);
+    p.toggleAttribute('hidden',!on);
+  });
+  if(name==='image'){syncToImage();draw();}
+  window.scrollTo({top:0});
+}
+document.querySelector('nav.tabs').setAttribute('role','tablist');
+document.querySelectorAll('section.panel').forEach(p=>p.setAttribute('role','tabpanel'));
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.type='button';
+  b.setAttribute('role','tab');
+  b.setAttribute('aria-controls','p-'+b.dataset.tab);
+  b.setAttribute('aria-selected',b.classList.contains('on')?'true':'false');
+  b.onclick=()=>switchTab(b.dataset.tab);
+});
+switchTab('write');
+
+/* ---------- 入力の保存・復元 ---------- */
+const FIELDS=['f-name','f-mode','f-eventdate','f-time','f-place','f-url','f-target','f-points','f-extra','i-main','i-sub','i-date','i-place','driveUrl'];
+FIELDS.forEach(id=>{
+  const el=$(id);if(!el)return;
+  el.addEventListener('input',()=>{localStorage.setItem('nfs_'+id,el.value);if(id.startsWith('i-'))draw();});
+  const v=localStorage.getItem('nfs_'+id);if(v)el.value=v;
+});
+/* 旧バージョンの保存値（告知/リマインド/御礼）を新しい種類に読み替える */
+if(!$('f-mode').value||!['teaser','midokoro','moushikomi','m1','w1','zenjitsu','orei'].includes($('f-mode').value)){
+  const old=localStorage.getItem('nfs_f-mode');
+  $('f-mode').value=old==='report'?'orei':old==='remind'?'w1':'midokoro';
+}
+
+/* ---------- 文章生成 ---------- */
+/* 開催日＋時間帯から「2026年10月12日（月）11:00〜17:00」の形をつくる */
+function eventDateStr(){
+  const v=$('f-eventdate').value;if(!v)return '';
+  const dt=new Date(v+'T00:00:00');if(isNaN(dt))return '';
+  const wd='日月火水木金土'[dt.getDay()];
+  return `${dt.getFullYear()}年${dt.getMonth()+1}月${dt.getDate()}日（${wd}）`;
+}
+function fullDateStr(){
+  return [eventDateStr(),$('f-time').value.trim()].filter(Boolean).join(' ');
+}
+function collect(){
+  return{
+    name:$('f-name').value.trim()||'脳フェスのイベント',
+    mode:$('f-mode').value,
+    date:fullDateStr(),
+    place:$('f-place').value.trim(),
+    url:$('f-url').value.trim(),
+    target:$('f-target').value.trim(),
+    extra:$('f-extra').value.trim(),
+    points:$('f-points').value.split('\n').map(s=>s.trim()).filter(Boolean)
+  };
+}
+/* ---- ハッシュタグ：投稿内容に合うものを選ぶ ----
+   媒体ごとに上限が違う（X=2 / YouTube=3 / Instagram=5 / LINE=0）。
+   固定で並べず、イベント名・見どころ・対象などの本文に出た言葉と近いタグを優先して選ぶ。 */
+const TAG_ALWAYS=['#脳フェス','#脳卒中フェスティバル']; /* ブランドタグ。常に最優先 */
+const TAG_POOL=[
+  {t:'#脳卒中',kw:['脳卒中','脳梗塞','脳出血','くも膜下','当事者','リハビリ','麻痺','後遺症']},
+  {t:'#リハビリ',kw:['リハビリ','リハ','機能訓練','歩行','訓練','回復']},
+  {t:'#片麻痺',kw:['片麻痺','麻痺','装具','片手','歩行']},
+  {t:'#高次脳機能障害',kw:['高次脳','記憶','注意','失認','遂行']},
+  {t:'#失語症',kw:['失語','ことば','会話','言語','話す']},
+  {t:'#当事者',kw:['当事者','経験者','サバイバー','本音','声']},
+  {t:'#バリアフリー',kw:['車いす','車椅子','バリアフリー','装具','段差','スロープ','インクルーシブ']},
+  {t:'#インクルーシブ',kw:['インクルーシブ','ともに','いっしょ','多様','だれもが','どなたでも']},
+  {t:'#福祉',kw:['福祉','支援','介護','ケア','相談']},
+  {t:'#ファッションショー',kw:['ファッション','ショー','ランウェイ','おしゃれ','モデル','服']},
+  {t:'#音楽ライブ',kw:['音楽','ライブ','ステージ','演奏','歌','バンド']},
+  {t:'#家族',kw:['家族','ご家族','こども','子ども','親子','夫婦']},
+  {t:'#理学療法士',kw:['理学療法','PT','専門職','セラピスト']},
+  {t:'#作業療法士',kw:['作業療法','OT','専門職','セラピスト']},
+  {t:'#言語聴覚士',kw:['言語聴覚','ST','専門職','ことば']},
+  {t:'#イベント',kw:['体験','ブース','出展','屋台','ワークショップ']},
+  {t:'#ぼこでこ',kw:['ぼこでこ','凹凸','でこぼこ']}
+];
+/* 投稿内容に合うタグを、上限個まで選ぶ。
+   見どころ・対象・特典（＝その投稿ならではの話題）を重く、イベント名は軽く評価する。 */
+function pickTags(d,limit){
+  if(limit<=0)return '';
+  const strong=[(d.points||[]).join(' '),d.target,d.extra].join(' '); /* この投稿ならではの内容 */
+  const chosen=[...TAG_ALWAYS];
+  const scored=TAG_POOL
+    .map((o,i)=>({t:o.t,ord:i,score:o.kw.reduce((s,k)=>s+(strong.includes(k)?2:(d.name.includes(k)?1:0)),0)}))
+    .filter(o=>!chosen.includes(o.t))
+    .sort((a,b)=>b.score-a.score||a.ord-b.ord);
+  const fallback=['#脳卒中','#当事者','#イベント','#リハビリ','#インクルーシブ'];
+  for(const o of scored){if(chosen.length>=limit)break;if(o.score>0)chosen.push(o.t);}
+  for(const f of fallback){if(chosen.length>=limit)break;if(!chosen.includes(f))chosen.push(f);}
+  return chosen.slice(0,limit).join(' ');
+}
+const TAG_LIMIT={x:2,ig:5,yt:3,line:0};
+
+/* ---- 時期（フェーズ）ごとの設計 ----
+   読者の心理は開催までの残り時間で変わる：
+   認知（まだ先）→ 興味（見どころ）→ 行動（申込）→ 予定確保（1ヶ月前）→ 不安解消（直前）→ 高揚（前日）→ 感謝（後日）
+   各時期×各媒体に3パターンの完成文を内蔵。「違うパターンにする」で切り替え */
+const XPOOL={
+  teaser:[
+    {h:'まずは日付だけ',b:['「お祭りは、もう自分には関係ない」と思っている人にこそ、関係のあるお祭りです。'],c:'くわしくは、また。今日はカレンダーに丸をひとつだけ。'},
+    {h:'予告',b:['脳卒中になってから、「たのしみな予定」はいくつ残っていますか。','なければ、これをどうぞ。'],c:'中身の話はこれからゆっくり。日付だけ、先にお渡ししておきます。'},
+    {h:'発表',b:['リハビリの予定は増えるのに、あそびの予定は増えない。','そのことに、ちょっとだけ抗議するお祭りです。'],c:'まずは保存だけでも。'}
+  ],
+  midokoro:[
+    {pts:2,b:['リハビリは、地味です。だから年に一度、思いきり派手な日をつくりました。'],c:'のぞくだけでも、どうぞ。',url:1},
+    {pts:2,b:['ここでは「無理しないで」と「思いっきりやろう」が、同時に成立します。'],c:'気になったら、まずは詳細だけでも。',url:1},
+    {pts:2,b:['病院では見せない顔を、みんなここで見せます。','ご家族はたぶん、ちょっと驚きます。'],c:'くわしくはこちら。',url:1}
+  ],
+  moushikomi:[
+    {h:'申込、はじまりました',ex:1,b:['「行こうかな」が「行けばよかった」に変わる前に、どうぞ。'],url:1},
+    {h:'申込スタート',ex:1,b:['申込フォームは1分。','あなたが乗り越えてきたものに比べたら、人生でいちばん簡単な手続きです。'],url:1},
+    {h:'受付開始',ex:1,b:['こういうのは「思い立った日」が、いちばん申し込みやすい日だったりします。'],url:1}
+  ],
+  m1:[
+    {h:'あと1ヶ月',pts:1,b:['そろそろ予定が埋まりはじめるころ。この日だけ、先に丸をつけといてください。'],url:1},
+    {h:'あと1ヶ月',pts:1,b:['「誰かを誘う」って、リハビリよりちょっと勇気がいりますよね。','この投稿、そのまま送れます。'],url:1},
+    {h:'開催まで30日',pts:1,b:['当日の天気はまだわかりませんが、会場の空気があたたかいことだけは確定しています。'],url:1}
+  ],
+  w1:[
+    {h:'今週です',b:['がんばって来なくて大丈夫。','ふらっと来て、疲れたら休んで、好きなとこだけ見て帰る。それがいちばん正しい楽しみ方です。'],url:1},
+    {h:'いよいよ今週',b:['予習は不要です。','しいて言えば、すこしだけ笑う準備をしてきてください。'],url:1},
+    {h:'今週末',b:['「行けるかどうかは当日の体調しだい」——','それで大丈夫なように、つくってあります。'],url:1}
+  ],
+  zenjitsu:[
+    {h:'あした',b:['準備は終わりました。','スタッフはそわそわしすぎて、もう仕事になっていません。'],c:'あなたに会えたら、完成です。'},
+    {h:'いよいよ明日',b:['会場の飾りつけ、終わりました。','あとは、あなたの席をあたためて待つだけです。']},
+    {h:'前日',b:['明日は晴れても雨でも、会場の中はたぶん快晴です。'],c:'気をつけて来てくださいね。'}
+  ],
+  orei:[
+    {h:'御礼',b:['いちばん多く聞いた感想は「来てよかった」でした。','その一言のために1年やってます。ありがとうございました。'],url:2},
+    {h:'御礼',b:['終わってしまいました。','かたづけをしながら、もう来年の話をしています。気が早いのは、自覚しています。'],url:2},
+    {h:'ありがとうございました',b:['今日いちにちで、「ありがとう」を1年分言った気がします。','それでも足りないので、ここでも。'],url:2}
+  ]
+};
+function genX(d,vi){
+  const pool=XPOOL[d.mode]||XPOOL.midokoro;
+  const v=pool[(vi||0)%pool.length];
+  const info=[d.date,d.place].filter(Boolean).join('｜');
+  const L=[];const push=(...a)=>a.forEach(x=>L.push(x));
+  push(v.h?`【${v.h}】${d.name}`:`【${d.name}】`);
+  if(info&&d.mode!=='orei')push(info);
+  if(v.pts&&d.points.length){push('');d.points.slice(0,v.pts).forEach(p=>push('・'+p));}
+  if(v.ex&&d.extra)push('・'+d.extra);
+  push('',...v.b);
+  if(v.c)push('',v.c);
+  if(v.url&&d.url)push(v.url===2?'当日の様子はこちら':'',d.url);
+  push('',pickTags(d,TAG_LIMIT.x));
+  return L.filter((x,i,a)=>!(x===''&&a[i-1]==='')).join('\n');
+}
+function genIG(d,vi){
+  const pts=d.points;
+  const HOOK={
+    teaser:[
+      '「お祭りは健康な人のもの」って、誰が決めたんでしょうね。',
+      '退院の日、カレンダーがまっしろになった。……なら、いちばん大きな丸を自分たちで描けばいい。',
+      '発表です。1年でいちばん「来てよかった」が飛び交う日の、日付が決まりました。'
+    ],
+    midokoro:[
+      pts[0]?`「${pts[0]}」。……と、さらっと書きましたが、これ、けっこうすごいことだと思うんです。`:'退院した日から、「楽しみな予定」って減るんですよね。だから、つくることにしました。',
+      '病院では「患者さん」。家では「お父さん」「お母さん」。ここでは、ただの「主役」です。',
+      'まじめな話と、ばかばかしい話を、同じ会場でやります。それが脳フェスです。'
+    ],
+    moushikomi:[
+      '「行こうかな」のうちに申し込むと、当日の自分にほめられます。',
+      'お待たせしました。申込、はじまりました。',
+      '「また今度」の「今度」が、来ました。'
+    ],
+    m1:[
+      'あと1ヶ月。手帳のその日、まだ空いてますか。',
+      '予定は、待っていても入ってきません。1個だけ、いい予定をどうぞ。',
+      '「1ヶ月後に楽しみがある」って、それだけで今日のリハビリがちょっと進む気がしませんか。'
+    ],
+    w1:[
+      '今週末です。「何を着ていくか」より「どこで休むか」を先に考える人、大歓迎のお祭りです。',
+      'いよいよ今週末。天気予報より、体調予報が気になるころですね。',
+      '泣くもよし、笑うもよし、休憩するもよし。今週末、そういう場所ができます。'
+    ],
+    zenjitsu:[
+      'あした、です。スタッフ一同、遠足前日の小学生になっています。',
+      '前日の会場から。椅子をならべながら、あなたのことを考えています。',
+      '明日の持ち物：身ひとつ。あと、ちょっとの好奇心。'
+    ],
+    orei:[
+      '会場でいちばん多く聞いたことばは、「来てよかった」でした。',
+      '終わりました。じつはスタッフの何人かは、まだ現実に帰ってきていません。',
+      '1年かけて準備して、1日で終わる。なのに、また来年もやりたくなる。ふしぎなお祭りです。'
+    ]
+  };
+  const CLOSE={
+    teaser:[
+      '脳卒中になると、「楽しみな予定」が急に減ります。だからこの日を、1年でいちばんの楽しみにしてもらえたら。くわしいことは、これからすこしずつ。まずはこの投稿を、保存だけしておいてください。',
+      'そうして生まれたお祭りの、今年の日付が決まりました。「行けるかどうか」はまだ考えなくて大丈夫。日付だけ、心のすみに置いておいてください。',
+      '中身の紹介はこれからすこしずつやっていきます。フォローしておくと、ぜんぶ届きます。'
+    ],
+    midokoro:[
+      '「じぶんが行ってもいいのかな」と迷った人。その迷いごと、連れてきてください。だいたいみんな、最初はそうでした。お申込み・詳細はプロフィールのリンクから。',
+      'ぜんぶ回らなくていいので、「これだけ見たい」をひとつ決めて来てください。詳細はプロフィールのリンクから。',
+      '保存しておくと、行く気になった未来のあなたが助かります。詳細はプロフィールのリンクから。'
+    ],
+    moushikomi:[
+      '迷ったら、来てください。合わなかったら途中で帰ってもいいお祭りです（ほんとうに）。お申込みはプロフィールのリンクから。',
+      'フォームは1分で終わります。あなたが乗り越えてきたものに比べたら、たぶん人生でいちばん簡単な手続きです。お申込みはプロフィールのリンクから。',
+      '「気になってた」を、今日で終わらせちゃいましょう。お申込みはプロフィールのリンクから。'
+    ],
+    m1:[
+      '「いっしょに行く？」のひとことは、どんな広報よりも強いです。顔が浮かんだ人に、この投稿を送ってみてください。詳細はプロフィールのリンクから。',
+      '準備はこちらでぜんぶやっておきます。あなたは体調だけ、なんとなく整えておいてください。詳細はプロフィールのリンクから。',
+      '効果に科学的根拠はありませんが、当日、会場で確かめられます。詳細はプロフィールのリンクから。'
+    ],
+    w1:[
+      '車いすでも、装具でも、途中で疲れても、ぜんぶ想定のうちです。あなたのペースが、いちばんえらい。',
+      '行くかどうかは当日決めて大丈夫。ドタキャンも、ドタ参も、どっちも歓迎です。',
+      '完璧なコンディションで来る必要は、まったくありません。'
+    ],
+    zenjitsu:[
+      '気をつけて来てくださいね。会場で待っています。……落ち着け、スタッフ。',
+      '明日、ここがいちばんあたたかい場所になります。ゆっくり、気をつけて来てください。',
+      '忘れ物をしても大丈夫。あなたが来れば、それでぜんぶそろいます。'
+    ],
+    orei:[
+      '関わってくださったみなさん、ほんとうにありがとうございました。つぎの約束を、もうはじめています。',
+      '来てくれた人も、来られなかった人も、ありがとうございました。写真とレポートで、ちゃんとおすそ分けします。',
+      'それはたぶん、あなたの顔を見てしまったからだと思います。ありがとうございました。'
+    ]
+  };
+  const hp=HOOK[d.mode]||HOOK.midokoro, cp=CLOSE[d.mode]||CLOSE.midokoro;
+  const k=(vi||0)%hp.length;
+  const L=[hp[k],''];
+  L.push(`◆ ${d.name}`);
+  if(d.date)L.push(`日時｜${d.date}`);
+  if(d.place)L.push(`会場｜${d.place}`);
+  if(d.target)L.push(`対象｜${d.target}`);
+  if(d.extra)L.push(`備考｜${d.extra}`);
+  if(pts.length&&d.mode!=='teaser'){L.push('');L.push('▼見どころ');pts.forEach(p=>L.push('・'+p));}
+  L.push('');
+  L.push(cp[k]);
+  L.push('');L.push(pickTags(d,TAG_LIMIT.ig));
+  return L.join('\n');
+}
+function genYT(d,vi){
+  const pts=d.points;
+  const k=(vi||0)%3;
+  const T={
+    teaser:[`【発表】${d.name}、やります`,`「楽しみな予定が少ない」なら、つくればいい｜${d.name}`,`「お祭りは自分に関係ない」と思っていた頃の自分へ｜${d.name}`],
+    midokoro:[`【${d.name}】${pts[0]||'リハビリは地味。だから年に一度だけ、派手にやる'}`,pts[1]?`${pts[1]}｜${d.name}`:`当事者がつくるお祭り「${d.name}」の中身、ぜんぶ見せます`,`${d.name}に行くべき3つの理由（3つ目は当日わかります）`],
+    moushikomi:[`【申込開始】${d.name}${d.extra?'（'+d.extra+'）':''}`,`「行こうかな」のうちに。${d.name}、今日から申し込めます`,`迷っている人にこそ見てほしい｜${d.name}申込スタート`],
+    m1:[`【あと1ヶ月】${d.name}、こんな一日になります`,`${d.name}まで30日。いま決めると、当日の自分がラクです`,`${pts[0]||'見どころ'}も｜${d.name}直前情報`],
+    w1:[`【今週末】${d.name}、あなたのペースでまわる方法`,`はじめてでも、ひとりでも大丈夫｜${d.name}当日ガイド`,`${d.name}、直前チェック`],
+    zenjitsu:[`【前日】会場、こうなってます｜${d.name}`,`あした、会えます｜${d.name}前日の裏側`,`スタッフが遠足前日の小学生になっていました｜${d.name}`],
+    orei:[`「来てよかった」しか聞こえなかった日｜${d.name}`,`【御礼】${d.name}、ありがとうございました`,`${d.name}ダイジェスト｜次の約束はもうはじまっている`]
+  };
+  const t0=T[d.mode]||T.midokoro;
+  const t=[t0[k%3],t0[(k+1)%3],t0[(k+2)%3]];
+  const L=['▼タイトル案（どれか1つを使用）',`1. ${t[0]}`,`2. ${t[1]}`,`3. ${t[2]}`,'','──────────','▼概要欄',''];
+  const OPEN=d.mode==='orei'
+    ?[`${d.name}の当日ダイジェストです。`,`${d.name}の余韻を、動画にしました。`,`${d.name}を見逃した人へ。来年のための予習です。`]
+    :[`${d.name}のお知らせです。`,`この動画は、${d.name}の紹介です。3分だけ、お付き合いください。`,`「行こうか迷ってる」あなたへ。判断材料、ぜんぶ置いておきます。`];
+  L.push(OPEN[k]);
+  if(d.date)L.push(`日時｜${d.date}`);
+  if(d.place)L.push(`会場｜${d.place}`);
+  if(d.extra)L.push(`備考｜${d.extra}`);
+  if(pts.length){L.push('');L.push('▼見どころ');pts.forEach(p=>L.push('・'+p));}
+  L.push('');
+  if(d.url){L.push('▼お申込み・詳細');L.push(d.url);L.push('');}
+  L.push('▼脳卒中フェスティバル（脳フェス）とは');
+  L.push('「脳卒中になっても人生を楽しめる社会をつくる」を合言葉に、当事者・家族・医療職・企業がいっしょにつくるお祭りです。');
+  L.push('');
+  L.push('公式サイト｜https://noufes.com');
+  L.push('');
+  L.push(pickTags(d,TAG_LIMIT.yt));
+  return L.join('\n');
+}
+function genLINE(d,vi){
+  const pts=d.points;
+  const HEAD={
+    teaser:['＼日付、決まりました／',`${d.name}🎪`],
+    midokoro:['＼見どころ、ちょっとだけ／',`${d.name}🎪`],
+    moushikomi:['＼本日、申込スタート／',`${d.name}✨`],
+    m1:['＼あと1ヶ月です／',`${d.name}🎪`],
+    w1:['＼いよいよ今週末／',`${d.name}✨`],
+    zenjitsu:['＼いよいよ明日！／',`${d.name}✨`],
+    orei:[`${d.name}、ありがとうございました✨`]
+  };
+  const NOTE={
+    teaser:[
+      '「まだ先だな」と思ったときが、いちばん忘れやすいタイミングです。カレンダーに丸だけ、お願いします。',
+      '詳細はこれから小出しにしていきます。楽しみは、小分けのほうが長持ちするので。',
+      '予定はまだ白紙で大丈夫。日付だけ、先にお預けしておきます。'
+    ],
+    midokoro:[
+      '「行けるかな」の答えは、当日決めて大丈夫です。まずは眺めるだけでも。',
+      'ぜんぶ回らなくてOK。「これだけ見たい」をひとつ決めておくと、当日がラクです。',
+      'ご家族やお友だちへの転送も、このメッセージのままでどうぞ。'
+    ],
+    moushikomi:[
+      '「あとで」は、だいたい忘れます（経験談）。1分で終わるので、いまのうちにどうぞ。',
+      '申込フォームは1分。リハビリで鍛えた集中力なら、おつりが来ます。',
+      '定員のあるものは、いい思い出になる前に埋まります。お早めに。'
+    ],
+    m1:[
+      'そろそろ「誰と行こうかな」を考えはじめるころ。このメッセージ、そのまま転送できます。',
+      'あと1ヶ月。楽しみがあると、日々のリハビリがすこしだけ軽くなる……気がします。',
+      '予定表のこの日に、いい丸をひとつどうぞ。'
+    ],
+    w1:[
+      '持ち物は、特にありません。しいて言えば、身ひとつと、ちょっとの好奇心。',
+      '体調と相談しながらで大丈夫。ドタ参、大歓迎です。',
+      '会場で「LINE見て来ました」と言ってもらえたら、スタッフがよろこびます。'
+    ],
+    zenjitsu:[
+      'スタッフは遠足前日の小学生状態です。気をつけて来てくださいね。',
+      'あとは、あなたが来るだけで完成です。ゆっくり、気をつけて。',
+      '明日の会場、たぶん日本でいちばんあたたかい場所になります。'
+    ],
+    orei:[
+      'まだすこし、余韻の中にいます。',
+      'かたづけをしながら、もう来年の話をしています。',
+      '「来てよかった」、たくさんいただきました。1年分の栄養です。'
+    ]
+  };
+  const k=(vi||0)%3;
+  const note=(NOTE[d.mode]||NOTE.midokoro)[k];
+  const L=[...(HEAD[d.mode]||HEAD.midokoro),''];
+  if(d.mode!=='orei'){
+    if(d.date)L.push(`日時｜${d.date}`);
+    if(d.place)L.push(`会場｜${d.place}`);
+    if(d.extra)L.push(`備考｜${d.extra}`);
+    if(pts.length&&d.mode!=='zenjitsu'){L.push('');pts.slice(0,3).forEach(p=>L.push('・'+p));}
+    L.push('');
+    if(note)L.push(note);
+    if(d.url){L.push('▼タップして詳細・お申込み');L.push(d.url);}
+  }else{
+    L.push('来てくださった方も、遠くから見守ってくれた方も、ほんとうにありがとうございました。');
+    L.push(note);
+    pts.slice(0,2).forEach(p=>L.push('・'+p));
+    L.push('');
+    if(d.url){L.push('▼当日の様子はこちら');L.push(d.url);}
+  }
+  return L.join('\n');
+}
+/* 開催日を入れたら、残り日数から投稿の種類をおすすめする */
+$('f-eventdate').addEventListener('change',()=>{
+  const v=$('f-eventdate').value;if(!v)return;
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.round((new Date(v+'T00:00:00')-today)/86400000);
+  let ph;
+  if(days<0)ph='orei';
+  else if(days<=1)ph='zenjitsu';
+  else if(days<=7)ph='w1';
+  else if(days<=45)ph='m1';
+  else if(days<=150)ph='midokoro';
+  else ph='teaser';
+  $('f-mode').value=ph;
+  localStorage.setItem('nfs_f-mode',$('f-mode').value);
+  toast(days>=0?`開催まで${days}日。「${$('f-mode').selectedOptions[0].text}」をおすすめに設定しました（変更もOK）`:'開催日を過ぎているので「御礼・開催レポート」にしました');
+});
+/* ---- 生成の二段構え：AI（Gemini中継）が本命、内蔵3パターンが保険 ---- */
+const AI_ENDPOINT='https://script.google.com/macros/s/AKfycbzs8FcgJ77vk_4q60BrBdOL5oUE5XaF7CXvHMMCNfoY1KtMMAPHAheDKH-_drGTP1bDuw/exec';/* GAS中継URL。空にすると内蔵パターンのみ */
+const VARIANT={x:0,ig:0,yt:0,line:0};
+const GENF={x:genX,ig:genIG,yt:genYT,line:genLINE};
+function fillAll(d){
+  ['x','ig','yt','line'].forEach(p=>{$('t-'+p).value=GENF[p](d,VARIANT[p]);});
+  countX();
+}
+$('genBtn').onclick=async()=>{
+  const d=collect();
+  Object.keys(VARIANT).forEach(k=>VARIANT[k]=0);
+  fillAll(d);/* まず内蔵パターンを即表示（AIが来たら差し替え） */
+  $('outArea').style.display='block';
+  saveCurrentPreset();
+  syncToImage();
+  $('outArea').scrollIntoView({behavior:'smooth'});
+  if(AI_ENDPOINT)aiGenerate(d);
+};
+async function aiGenerate(d){
+  toast('AIが仕上げ中です…（10秒ほどお待ちを）');
+  try{
+    const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind:'all',data:d})});
+    const j=await r.json();
+    let n=0;
+    ['x','ig','yt','line'].forEach(p=>{if(j[p]){$('t-'+p).value=j[p];n++;}});
+    if(n){countX();toast('AIの文章に更新しました');}
+  }catch(e){
+    toast('AIにつながらなかったので、内蔵パターンを表示しています');
+  }
+}
+async function regen(p){
+  const d=collect();
+  if(AI_ENDPOINT){
+    toast('AIが別パターンを作成中…');
+    try{
+      const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind:p,data:d,avoid:$('t-'+p).value.slice(0,600)})});
+      const j=await r.json();
+      if(j[p]){$('t-'+p).value=j[p];if(p==='x')countX();toast('別のパターンにしました');return;}
+    }catch(e){}
+  }
+  VARIANT[p]=(VARIANT[p]+1)%3;
+  $('t-'+p).value=GENF[p](d,VARIANT[p]);
+  if(p==='x')countX();
+  toast('別のパターンにしました（内蔵 '+(VARIANT[p]+1)+'/3）');
+}
+
+/* ---------- イベントの保存・呼び出し ----------
+   一度生成したイベントは名前ごとに保存され、次回からプルダウンで選ぶだけで全項目が入る */
+const EV_FIELDS=['f-eventdate','f-time','f-place','f-url','f-target','f-points','f-extra'];
+function getPresets(){try{return JSON.parse(localStorage.getItem('nfs_events')||'{}')}catch(e){return{}}}
+function setPresets(p){localStorage.setItem('nfs_events',JSON.stringify(p));renderPresetBar();}
+function saveCurrentPreset(){
+  const name=$('f-name').value.trim();if(!name)return;
+  const p=getPresets();
+  const rec={_t:Date.now()};
+  EV_FIELDS.forEach(id=>rec[id]=$(id).value);
+  p[name]=rec;
+  setPresets(p);
+}
+function renderPresetBar(){
+  const p=getPresets();
+  const names=Object.keys(p).sort((a,b)=>(p[b]._t||0)-(p[a]._t||0));
+  const bar=$('presetBar'),sel=$('presetSel');
+  if(!names.length){bar.style.display='none';return;}
+  bar.style.display='block';
+  sel.textContent='';
+  const first=document.createElement('option');
+  first.value='';first.textContent='— イベントをえらぶと自動入力 —';
+  sel.appendChild(first);
+  names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+}
+$('presetSel').addEventListener('change',()=>{
+  const n=$('presetSel').value;if(!n)return;
+  const rec=getPresets()[n];if(!rec)return;
+  $('f-name').value=n;localStorage.setItem('nfs_f-name',n);
+  EV_FIELDS.forEach(id=>{$(id).value=rec[id]||'';localStorage.setItem('nfs_'+id,$(id).value);});
+  /* 画像タブ側の文字も同じイベントに入れ替える */
+  $('i-main').value=n;
+  $('i-sub').value=($('f-points').value.split('\n').map(s=>s.trim()).filter(Boolean)[0]||'');
+  $('i-date').value=fullDateStr();
+  $('i-place').value=$('f-place').value;
+  ['i-main','i-sub','i-date','i-place'].forEach(id=>localStorage.setItem('nfs_'+id,$(id).value));
+  if($('f-eventdate').value)$('f-eventdate').dispatchEvent(new Event('change'));
+  syncPointChips();
+  toast('「'+n+'」の情報を入れました');
+});
+function deletePreset(){
+  const n=$('presetSel').value;
+  if(!n){toast('削除するイベントを選んでください');return;}
+  const p=getPresets();delete p[n];setPresets(p);
+  toast('「'+n+'」の保存を削除しました');
+}
+renderPresetBar();
+
+/* ---------- 見どころチップ（タップで追加・解除） ---------- */
+const POINT_PRESETS=[
+  '入場無料','事前申込不要','出入り自由',
+  '車いす・装具のまま楽しめる','当事者と専門職の本音トークセッション',
+  'ファッションショー','音楽ライブ・ステージ','リハビリ・福祉機器の体験ブース',
+  'リハビリ相談コーナー','当事者の作品展示・販売','飲食ブースあり',
+  'お子さま連れ歓迎','オンライン配信あり','手話・情報保障あり','駐車場あり'
+];
+function pointLines(){return $('f-points').value.split('\n').map(s=>s.trim()).filter(Boolean);}
+function syncPointChips(){
+  const lines=pointLines();
+  document.querySelectorAll('#pointChips .sw').forEach(b=>b.classList.toggle('on',lines.includes(b.textContent)));
+}
+POINT_PRESETS.forEach(t=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='sw';b.textContent=t;
+  b.onclick=()=>{
+    let lines=pointLines();
+    if(lines.includes(t))lines=lines.filter(l=>l!==t);
+    else lines.push(t);
+    $('f-points').value=lines.join('\n');
+    localStorage.setItem('nfs_f-points',$('f-points').value);
+    syncPointChips();
+  };
+  $('pointChips').appendChild(b);
+});
+$('f-points').addEventListener('input',syncPointChips);
+syncPointChips();
+
+/* ---------- URLからの自動入力 ---------- */
+function saveField(id){localStorage.setItem('nfs_'+id,$(id).value);}
+$('loadUrlBtn').onclick=async()=>{
+  const u=$('loadUrl').value.trim();
+  if(!/^https?:\/\//.test(u)){toast('http〜ではじまるURLを貼ってください');return;}
+  const btn=$('loadUrlBtn');btn.disabled=true;btn.textContent='読み込み中…';
+  /* まずAIで構造化抽出（場所・対象・見どころまで入る） */
+  if(AI_ENDPOINT){
+    try{
+      const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind:'extract',url:u})});
+      const j=await r.json();
+      if(j&&!j.error&&(j.name||j.eventdate||j.place)){
+        const filled=[];
+        const put=(id,v,label)=>{if(v&&!$(id).value){$(id).value=v;saveField(id);filled.push(label);}};
+        put('f-url',u,'申込URL');
+        put('f-name',j.name,'イベント名');
+        put('f-time',j.time,'時間');
+        put('f-place',j.place,'場所');
+        put('f-target',j.target,'対象');
+        put('f-extra',j.extra,'定員・特典');
+        if(j.eventdate&&/^20\d{2}-\d{2}-\d{2}$/.test(j.eventdate)&&!$('f-eventdate').value){
+          $('f-eventdate').value=j.eventdate;saveField('f-eventdate');
+          $('f-eventdate').dispatchEvent(new Event('change'));filled.push('開催日');
+        }
+        if(Array.isArray(j.points)&&j.points.length&&!$('f-points').value.trim()){
+          $('f-points').value=j.points.join('\n');saveField('f-points');syncPointChips();filled.push('見どころ');
+        }
+        btn.disabled=false;btn.textContent='読み込む';
+        toast(filled.length?'AIが '+filled.join('・')+' を読み取りました。まちがいがないか、かならず確認してください':'すでに入力済みだったため、上書きはしていません');
+        return;
+      }
+    }catch(e){}
+  }
+  let text='';
+  try{
+    const r=await fetch('https://r.jina.ai/'+u);
+    if(r.ok)text=await r.text();
+  }catch(e){}
+  if(!text){
+    try{
+      const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
+      if(r.ok){
+        const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+        doc.querySelectorAll('script,style,nav,footer').forEach(n=>n.remove());
+        text=(doc.title?'Title: '+doc.title+'\n':'')+doc.body.innerText;
+      }
+    }catch(e){}
+  }
+  btn.disabled=false;btn.textContent='読み込む';
+  if(!text){toast('このページは読み込めませんでした。お手数ですが手入力をお願いします');return;}
+  applyExtract(text,u);
+};
+function applyExtract(text,u){
+  const filled=[];
+  if(!$('f-url').value){$('f-url').value=u;saveField('f-url');filled.push('申込URL');}
+  const mt=text.match(/^Title:\s*(.+)$/m)||text.match(/^#\s+(.+)$/m);
+  if(mt&&!$('f-name').value){
+    $('f-name').value=mt[1].split(/[|｜]/)[0].trim();saveField('f-name');filled.push('イベント名');
+  }
+  /* 日付：ページ内の日付をぜんぶ集めて、今日以降でいちばん近いものだけ採用（過去の記事日付を拾わない） */
+  const today=new Date();today.setHours(0,0,0,0);
+  let best=null;
+  for(const re of [/(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g,/(20\d{2})[\/.](\d{1,2})[\/.](\d{1,2})/g]){
+    for(const m of text.matchAll(re)){
+      const dt=new Date(+m[1],+m[2]-1,+m[3]);
+      if(dt>=today&&(!best||dt<best))best=dt;
+    }
+  }
+  if(best){
+    const iso=`${best.getFullYear()}-${String(best.getMonth()+1).padStart(2,'0')}-${String(best.getDate()).padStart(2,'0')}`;
+    $('f-eventdate').value=iso;saveField('f-eventdate');
+    $('f-eventdate').dispatchEvent(new Event('change'));
+    filled.push('開催日');
+  }
+  const mtim=text.match(/(\d{1,2}[:：]\d{2})\s*[〜~－–ー-]\s*(\d{1,2}[:：]\d{2})/);
+  if(mtim&&!$('f-time').value){
+    $('f-time').value=`${mtim[1].replace('：',':')}〜${mtim[2].replace('：',':')}`;saveField('f-time');filled.push('時間');
+  }
+  /* 場所：「会場：○○」のように区切りがある行だけ採用（文中の「場所」を誤って拾わない） */
+  const mp=text.match(/(?:会場|場所|開催地)\s*[:：｜|]\s*([^\n。]{2,40})/);
+  if(mp&&!$('f-place').value){
+    $('f-place').value=mp[1].trim();saveField('f-place');filled.push('場所');
+  }
+  toast(filled.length
+    ?filled.join('・')+' を自動入力しました。まちがいがないか、かならず確認してください'
+    :'このページからは自動で拾えませんでした。手入力をお願いします');
+}
+/* X文字数（全角2・半角1・URLは23換算、上限280） */
+function countX(){
+  let t=$('t-x').value;
+  t=t.replace(/https?:\/\/\S+/g,m=>'#'.repeat(23));
+  let w=0;for(const ch of t){w+=(ch.codePointAt(0)>0x2000&&ch.codePointAt(0)<0xFF61)||/[^\x00-\xFF]/.test(ch)?2:1;}
+  const el=$('cnt-x');el.textContent=`${w} / 280（全角140字相当・URLは23字換算）`;
+  el.classList.toggle('over',w>280);
+}
+function copyText(p){
+  doCopy($('t-'+p).value);
+}
+const P_RULES={
+  x:'・Xの140字（URLは23字換算）に収める\n・1行目は必ず【】つきのフックにする\n・ハッシュタグは3個まで\n・装飾絵文字は使わない',
+  ig:'・1行目はスクロールが止まる共感フックにする\n・本文は短い段落＋空行で読みやすく\n・最後に「プロフィールのリンクから」への導線と保存の呼びかけ\n・ハッシュタグは20個前後（大・中・小の規模を混ぜる）\n・装飾絵文字は使わない',
+  yt:'・タイトルは32字以内で数字か具体ベネフィットを入れる\n・概要欄の冒頭2行だけで内容が伝わるようにする\n・装飾絵文字は使わない',
+  line:'・冒頭2行は通知プレビューに出るので、いちばん惹かれる情報を先頭に\n・全体500字以内\n・絵文字は1〜3個まで\n・「▼タップして」などタップ導線を必ず入れる'
+};
+const P_NAMES={x:'X（旧Twitter）',ig:'Instagram',yt:'YouTube',line:'LINE公式アカウント'};
+function copyPrompt(p){
+  const txt=`あなたは一流のSNSマーケターであり、NPO法人ぼこでこ／脳卒中フェスティバル（脳フェス）の広報担当です。
+以下の下書きを、${P_NAMES[p]}でクリック率・反応率が最も高くなるように磨き上げてください。
+
+▼投稿のタイミング
+・いまは「${$('f-mode').selectedOptions[0].text}」の時期。読者のこの時期の気持ち（まだ先→興味→申込→予定確保→直前の迷い→前日の高揚→終了後の余韻）に合わせる
+
+▼必ず守ること
+・日時・場所・名称・URL・数字などの事実は絶対に変えない。書かれていない事実を足さない
+${P_RULES[p]}
+・文体：やわらかい話し言葉。ひらがな多め、短い文。断定やあおりではなく、共感とちいさな気づきで背中をそっと押す（例：「〜だったりします」「よかったら」）。そして、どこか1か所、読んだ人がクスッと笑ってしまう一さじを入れる（自虐や身内ネタの軽いユーモア。当事者を笑いものにするのは絶対に不可）。ビックリマークの乱用はしない
+・読者は脳卒中の当事者・ご家族・リハビリ職。とくに「お祭りなんて自分には関係ない」と感じている当事者に、いちばん深く届くように
+・完成した投稿文だけを出力する（解説は不要）
+
+▼下書き
+${$('t-'+p).value}`;
+  doCopy(txt,'AI用の指示文をコピーしました。ChatGPTやClaudeに貼り付けてください');
+}
+function doCopy(text,msg){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>toast(msg||'コピーしました'));
+  }else{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');document.body.removeChild(ta);toast(msg||'コピーしました');
+  }
+}
+
+/* ---------- 画像メーカー ---------- */
+const SIZES=[
+  {id:'ig45',label:'Instagram投稿 1080×1350',w:1080,h:1350},
+  {id:'sq',label:'インスタ正方形・LINEリッチ 1080×1080',w:1080,h:1080},
+  {id:'story',label:'ストーリー・リール 1080×1920',w:1080,h:1920},
+  {id:'x169',label:'X・Facebook 1200×675',w:1200,h:675},
+  {id:'yt',label:'YouTubeサムネ 1280×720',w:1280,h:720}
+];
+const PHOTOS=[
+  {id:'neputa',src:'assets/photo_neputa.jpg',label:'脳みそねぷた'},
+  {id:'egao',src:'assets/photo_egao.jpg',label:'笑顔ワークショップ'},
+  {id:'kouen',src:'assets/photo_kouen.jpg',label:'講演'},
+  {id:'cycling',src:'assets/photo_cycling.jpg',label:'サイクリング'},
+  {id:'reha',src:'assets/photo_reha.jpg',label:'リハビリ'},
+  {id:'supporter',src:'assets/visual_supporter.png',label:'サポーター卵'},
+  {id:'solidY',solid:'#FFDE3B',label:'黄色ベタ'},
+  {id:'solidW',solid:'#FFFFFF',label:'白ベタ'}
+];
+const LOGOS={noufes:'assets/logo_noufes.png',egg:'assets/logo_egg.png',knock:'assets/logo_knock.png'};
+const DECOS={
+  noukun:'assets/deco_noukun.png',
+  brains:'assets/deco_brains.png',
+  balloon:'assets/deco_balloon.png',
+  run:'assets/deco_run.png',
+  para:'assets/deco_para.png',
+  wheel:'assets/deco_wheel.png'
+};
+let state={size:SIZES[0],bg:PHOTOS[0],layout:'bottom',theme:'yellow',logo:'noufes',deco:'none',uploadImg:null,bgPos:{x:0.5,y:0.5},bgZoom:1};
+/* 透過画像の余白を除いた実描画範囲（キャッシュ付き） */
+const bboxCache={};
+function alphaBox(img,src){
+  if(bboxCache[src])return bboxCache[src];
+  const sc=Math.min(1,400/img.width);
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+  const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+  let minX=c.width,minY=c.height,maxX=0,maxY=0;
+  try{
+    const d=x.getImageData(0,0,c.width,c.height).data;
+    for(let y=0;y<c.height;y++)for(let xx=0;xx<c.width;xx++){
+      if(d[(y*c.width+xx)*4+3]>10){
+        if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;
+        if(y<minY)minY=y;if(y>maxY)maxY=y;
+      }
+    }
+  }catch(e){minX=0;minY=0;maxX=c.width-1;maxY=c.height-1;}
+  if(maxX<minX){minX=0;minY=0;maxX=c.width-1;maxY=c.height-1;}
+  const bb={x:minX/sc,y:minY/sc,w:(maxX-minX+1)/sc,h:(maxY-minY+1)/sc};
+  bboxCache[src]=bb;return bb;
+}
+const imgCache={};
+function loadImg(src){
+  return new Promise(res=>{
+    if(imgCache[src])return res(imgCache[src]);
+    const im=new Image();im.onload=()=>{imgCache[src]=im;res(im)};im.onerror=()=>res(null);im.src=src;
+  });
+}
+/* サイズボタン */
+SIZES.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='sw'+(i===0?' on':'');b.textContent=s.label;
+  b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.onclick=()=>{state.size=s;selOnly('#sizeRow',b);draw();};
+  $('sizeRow').appendChild(b);
+});
+/* 背景ボタン */
+PHOTOS.forEach((p,i)=>{
+  const b=document.createElement('div');b.className='bg'+(i===0?' on':'');
+  if(p.src)b.style.backgroundImage=`url("${p.src}")`;else{b.style.background=p.solid;b.textContent=p.label;}
+  b.title=p.label;b.setAttribute('role','button');b.setAttribute('tabindex','0');b.setAttribute('aria-label',p.label);b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.onclick=()=>{state.bg=p;state.uploadImg=null;selOnly('#bgRow',b);resetBgPos();draw();};
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}};
+  $('bgRow').appendChild(b);
+});
+$('upl').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{const im=new Image();im.onload=()=>{state.uploadImg=im;state.bg=null;document.querySelectorAll('#bgRow .bg').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});resetBgPos();draw();toast('写真を読み込みました');};im.src=ev.target.result;};
+  rd.readAsDataURL(f);
+});
+/* ---- 写真の位置・大きさ調整 ---- */
+function hasPhotoBg(){return !!(state.uploadImg||(state.bg&&state.bg.src));}
+function syncPosRow(){
+  const on=hasPhotoBg();
+  $('posRow').classList.toggle('disabled',!on);
+  $('cv').classList.toggle('draggable',on);
+}
+function resetBgPos(){
+  state.bgPos={x:0.5,y:0.5};state.bgZoom=1;
+  const z=$('bgZoom');if(z)z.value=1;
+  syncPosRow();
+}
+$('bgZoom').addEventListener('input',()=>{
+  state.bgZoom=parseFloat($('bgZoom').value)||1;
+  draw();
+});
+$('posReset').onclick=()=>{resetBgPos();draw();toast('写真の位置をリセットしました');};
+/* キャンバス上のドラッグで写真を動かす */
+(()=>{
+  const cv=$('cv');let dragging=false,lastX=0,lastY=0;
+  const start=e=>{
+    if(!hasPhotoBg())return;
+    dragging=true;cv.classList.add('dragging');
+    const p=pt(e);lastX=p.x;lastY=p.y;
+    e.preventDefault();
+  };
+  const move=e=>{
+    if(!dragging)return;
+    const p=pt(e);
+    const rect=cv.getBoundingClientRect();
+    /* 表示上の移動量を、はみ出し量に対する割合に変換して焦点を動かす */
+    const img=state.uploadImg||imgCache[state.bg&&state.bg.src];
+    if(img){
+      const zoom=Math.max(1,state.bgZoom||1);
+      const r=Math.max(state.size.w/img.width,state.size.h/img.height)*zoom;
+      const overX=Math.max(1,img.width*r-state.size.w);
+      const overY=Math.max(1,img.height*r-state.size.h);
+      const scale=state.size.w/rect.width; /* CSSpx→キャンバスpx */
+      state.bgPos.x=clamp01(state.bgPos.x-((p.x-lastX)*scale)/overX);
+      state.bgPos.y=clamp01(state.bgPos.y-((p.y-lastY)*scale)/overY);
+    }
+    lastX=p.x;lastY=p.y;
+    draw();e.preventDefault();
+  };
+  const end=()=>{dragging=false;cv.classList.remove('dragging');};
+  const pt=e=>e.touches&&e.touches[0]?{x:e.touches[0].clientX,y:e.touches[0].clientY}:{x:e.clientX,y:e.clientY};
+  const clamp01=v=>Math.min(1,Math.max(0,v));
+  cv.addEventListener('mousedown',start);cv.addEventListener('touchstart',start,{passive:false});
+  window.addEventListener('mousemove',move);cv.addEventListener('touchmove',move,{passive:false});
+  window.addEventListener('mouseup',end);cv.addEventListener('touchend',end);
+})();
+function selOnly(sel,btn){
+  document.querySelectorAll(sel+' .sw,'+sel+' .bg').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});
+  btn.classList.add('on');btn.setAttribute('aria-pressed','true');
+}
+[['layoutRow','layout'],['themeRow','theme'],['logoRow','logo'],['decoRow','deco']].forEach(([row,key])=>{
+  document.querySelectorAll('#'+row+' .sw').forEach(b=>{
+    b.type='button';b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');
+    b.onclick=()=>{state[key]=b.dataset.v;selOnly('#'+row,b);draw();};
+  });
+});
+function syncToImage(){
+  if(!$('i-main').value)$('i-main').value=$('f-name').value;
+  if(!$('i-sub').value){const p=$('f-points').value.split('\n').map(s=>s.trim()).filter(Boolean)[0]||'';$('i-sub').value=p;}
+  if(!$('i-date').value)$('i-date').value=fullDateStr();
+  if(!$('i-place').value)$('i-place').value=$('f-place').value;
+}
+const THEMES={
+  yellow:{band:'#FFDE3B',text:'#231815',accent:'#231815',info:'#231815'},
+  ink:{band:'#231815',text:'#FFFFFF',accent:'#FFDE3B',info:'#FFDE3B'},
+  white:{band:'#FFFFFF',text:'#231815',accent:'#FFDE3B',info:'#231815'}
+};
+function coverDraw(ctx,img,W,H){
+  const zoom=Math.max(1,state.bgZoom||1);
+  const r=Math.max(W/img.width,H/img.height)*zoom;
+  const w=img.width*r,h=img.height*r;
+  /* focal 0..1（0.5=中央）。あふれた分を左右・上下に振り分けて位置調整 */
+  const fx=state.bgPos?state.bgPos.x:0.5, fy=state.bgPos?state.bgPos.y:0.5;
+  let dx=(W-w)*fx, dy=(H-h)*fy;
+  /* 画像の端がフレーム内に入って隙間ができないようにクランプ */
+  dx=Math.min(0,Math.max(W-w,dx));
+  dy=Math.min(0,Math.max(H-h,dy));
+  ctx.drawImage(img,dx,dy,w,h);
+}
+/* 日本語向け：文字単位で折り返し（英数字のかたまりは泣き別れさせない） */
+function tokenize(text){
+  return text.match(/[0-9A-Za-z.!?:\-]+|\n|./gu)||[];
+}
+function wrapChars(ctx,text,maxW){
+  const out=[];let cur='';
+  for(const tk of tokenize(text)){
+    if(tk==='\n'){out.push(cur);cur='';continue;}
+    if(ctx.measureText(cur+tk).width>maxW&&cur){out.push(cur);cur=tk;}
+    else cur+=tk;
+  }
+  if(cur)out.push(cur);
+  return out;
+}
+/* 指定幅・最大行数に収まるフォントサイズを探す */
+function fitText(ctx,text,maxW,startPx,minPx,maxLines,weight,fam){
+  let px=startPx;
+  while(px>minPx){
+    ctx.font=`${weight} ${px}px ${fam}`;
+    const lines=wrapChars(ctx,text,maxW);
+    if(lines.length<=maxLines)return{px,lines};
+    px-=4;
+  }
+  ctx.font=`${weight} ${minPx}px ${fam}`;
+  return{px:minPx,lines:wrapChars(ctx,text,maxW).slice(0,maxLines)};
+}
+const FAM='"M PLUS Rounded 1c","Zen Maru Gothic",sans-serif';
+function resizeCanvasPreview(){
+  const cv=$('cv');if(!cv||!state.size)return;
+  const box=cv.parentElement;if(!box)return;
+  const availableW=Math.max(180,box.clientWidth-24);
+  const availableH=Math.min(window.innerHeight*0.72,760);
+  const scale=Math.min(availableW/state.size.w,availableH/state.size.h,1);
+  cv.style.width=Math.round(state.size.w*scale)+'px';
+  cv.style.height=Math.round(state.size.h*scale)+'px';
+}
+async function draw(){
+  const cv=$('cv'),{w:W,h:H}=state.size;
+  cv.width=W;cv.height=H;
+  resizeCanvasPreview();
+  const ctx=cv.getContext('2d');
+  try{await document.fonts.load(`800 100px "M PLUS Rounded 1c"`);await document.fonts.load(`700 40px "Zen Maru Gothic"`);}catch(e){}
+  const th=THEMES[state.theme];
+  /* 背景 */
+  ctx.fillStyle='#FFF';ctx.fillRect(0,0,W,H);
+  let bgImg=state.uploadImg;
+  if(!bgImg&&state.bg){
+    if(state.bg.solid){ctx.fillStyle=state.bg.solid;ctx.fillRect(0,0,W,H);}
+    else bgImg=await loadImg(state.bg.src);
+  }
+  if(bgImg)coverDraw(ctx,bgImg,W,H);
+  const main=$('i-main').value.trim(),sub=$('i-sub').value.trim();
+  const date=$('i-date').value.trim(),place=$('i-place').value.trim();
+  const infoTxt=[date&&('日時｜'+date),place&&('会場｜'+place)].filter(Boolean).join('　');
+  const pad=Math.round(W*0.055);
+
+  if(state.layout==='bottom'||state.layout==='frame'){
+    /* 帯の中身を先に計測してから帯の高さを決める（はみ出し防止） */
+    const maxBand=H*(H>W?0.40:0.52);
+    let scale=1,subF=null,mainF=null,infoF=null,contentH=0;
+    const measure=()=>{
+      contentH=0;subF=mainF=infoF=null;
+      if(sub&&state.layout==='bottom'){
+        subF=fitText(ctx,sub,W-pad*2,Math.round(W*0.036*scale),16,1,'800',FAM);
+        contentH+=subF.px*1.5;
+      }
+      if(main){
+        mainF=fitText(ctx,main,W-pad*2,Math.round(W*0.082*scale),24,2,'800',FAM);
+        contentH+=mainF.lines.length*mainF.px*1.22+mainF.px*0.15;
+      }
+      if(infoTxt){
+        infoF=fitText(ctx,infoTxt,W-pad*2,Math.round(W*0.031*scale),14,2,'700',FAM);
+        contentH+=infoF.lines.length*infoF.px*1.4;
+      }
+    };
+    measure();
+    while(contentH+pad*1.5>maxBand&&scale>0.55){scale-=0.08;measure();}
+    const bandH=Math.round(Math.max(contentH+pad*1.5,H*0.14));
+    ctx.fillStyle=th.band;ctx.fillRect(0,H-bandH,W,bandH);
+    /* 飾りイラスト：帯の上にちょこんと乗せる */
+    if(state.deco!=='none'){
+      const im=await loadImg(DECOS[state.deco]);
+      if(im){
+        const bb=alphaBox(im,DECOS[state.deco]);
+        const dh=Math.min(H*0.22,W*0.30);
+        const dw=dh*bb.w/bb.h;
+        ctx.drawImage(im,bb.x,bb.y,bb.w,bb.h,W-dw-pad*0.6,H-bandH-dh+dh*0.07,dw,dh);
+      }
+    }
+    /* 上帯（frameのみ） */
+    if(state.layout==='frame'){
+      const topH=Math.round(H*0.09);
+      ctx.fillStyle=th.band;ctx.fillRect(0,0,W,topH);
+      if(sub){
+        ctx.fillStyle=th.text;ctx.textAlign='center';ctx.textBaseline='middle';
+        const f=fitText(ctx,sub,W-pad*2,Math.round(topH*0.5),18,1,'800',FAM);
+        ctx.font=`800 ${f.px}px ${FAM}`;ctx.fillText(f.lines[0],W/2,topH/2);
+      }
+    }
+    let y=H-bandH+Math.round(pad*0.75);
+    ctx.textAlign='center';ctx.textBaseline='top';
+    if(subF){
+      ctx.font=`800 ${subF.px}px ${FAM}`;ctx.fillStyle=th.accent===th.text?th.text:th.accent;
+      ctx.fillText(subF.lines[0],W/2,y);y+=subF.px*1.5;
+    }
+    if(mainF){
+      ctx.font=`800 ${mainF.px}px ${FAM}`;ctx.fillStyle=th.text;
+      mainF.lines.forEach(l=>{ctx.fillText(l,W/2,y);y+=mainF.px*1.22;});
+      y+=mainF.px*0.15;
+    }
+    if(infoF){
+      ctx.font=`700 ${infoF.px}px ${FAM}`;ctx.fillStyle=th.info;
+      infoF.lines.forEach(l=>{ctx.fillText(l,W/2,y);y+=infoF.px*1.4;});
+    }
+  }else{
+    /* センター：全面を少し暗く */
+    ctx.fillStyle='rgba(20,14,12,.45)';ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center';
+    let blockY=H*0.42;
+    if(main){
+      const f=fitText(ctx,main,W-pad*2,Math.round(W*0.105),28,3,'800',FAM);
+      ctx.font=`800 ${f.px}px ${FAM}`;ctx.fillStyle='#FFFFFF';
+      ctx.textBaseline='middle';
+      const total=f.lines.length*f.px*1.22;
+      let y=blockY-total/2+f.px*0.6;
+      /* 黄色マーカー風の下線 */
+      f.lines.forEach(l=>{
+        const tw=ctx.measureText(l).width;
+        ctx.fillStyle='#FFDE3B';ctx.fillRect(W/2-tw/2,y+f.px*0.34,tw,f.px*0.16);
+        ctx.fillStyle='#FFFFFF';ctx.fillText(l,W/2,y);
+        y+=f.px*1.22;
+      });
+      blockY=y;
+    }
+    if(sub){
+      const f=fitText(ctx,sub,W-pad*2,Math.round(W*0.042),18,2,'800',FAM);
+      ctx.font=`800 ${f.px}px ${FAM}`;ctx.fillStyle='#FFDE3B';ctx.textBaseline='middle';
+      f.lines.forEach(l=>{ctx.fillText(l,W/2,blockY+f.px);blockY+=f.px*1.3;});
+    }
+    if(infoTxt){
+      ctx.textBaseline='alphabetic';
+      const f=fitText(ctx,infoTxt,W-pad*2,Math.round(W*0.032),14,2,'700',FAM);
+      ctx.font=`700 ${f.px}px ${FAM}`;ctx.fillStyle='#FFFFFF';
+      let y=H-pad-(f.lines.length-1)*f.px*1.4;
+      f.lines.forEach(l=>{ctx.fillText(l,W/2,y);y+=f.px*1.4;});
+    }
+    /* 飾りイラスト：右下（日時の上）に */
+    if(state.deco!=='none'){
+      const im=await loadImg(DECOS[state.deco]);
+      if(im){
+        const bb=alphaBox(im,DECOS[state.deco]);
+        const dh=Math.min(H*0.18,W*0.26);
+        const dw=dh*bb.w/bb.h;
+        ctx.drawImage(im,bb.x,bb.y,bb.w,bb.h,W-dw-pad*0.6,H-dh-pad*2.4,dw,dh);
+      }
+    }
+  }
+  /* ロゴ（透過余白を除いて正確なサイズで置く） */
+  if(state.logo!=='none'){
+    const lg=await loadImg(LOGOS[state.logo]);
+    if(lg){
+      const bb=alphaBox(lg,LOGOS[state.logo]);
+      const lw=W*(state.logo==='knock'?0.20:state.logo==='noufes'?0.34:0.11);
+      const lh=lw*bb.h/bb.w;
+      const topOffset=(state.layout==='frame')?H*0.09+pad*0.5:pad*0.6;
+      ctx.drawImage(lg,bb.x,bb.y,bb.w,bb.h,pad*0.6,topOffset,lw,lh);
+    }
+  }
+}
+/* ダウンロード */
+$('dlBtn').onclick=async()=>{
+  await draw();
+  const cv=$('cv');
+  const nm=`noufes_${state.size.w}x${state.size.h}_${new Date().toISOString().slice(0,10).replace(/-/g,'')}.png`;
+  cv.toBlob(b=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;
+    document.body.appendChild(a);a.click();a.remove();
+    toast('ダウンロードしました');
+  },'image/png');
+};
+$('dlView').onclick=async()=>{
+  await draw();
+  $('modalImg').src=$('cv').toDataURL('image/png');
+  $('imgModal').classList.add('on');
+};
+/* 素材庫 */
+const LIB=[
+  ...PHOTOS.filter(p=>p.src).map(p=>({src:p.src,label:p.label,contain:false})),
+  {src:'assets/logo_noufes.png',label:'脳フェスロゴ',contain:true},
+  {src:'assets/logo_egg.png',label:'たまごロゴ',contain:true},
+  {src:'assets/logo_knock.png',label:'KNOCKロゴ',contain:true},
+  {src:'assets/logo_knock_mark.png',label:'KNOCKシンボル',contain:true},
+  {src:'assets/deco_noukun.png',label:'脳くん',contain:true},
+  {src:'assets/deco_brains.png',label:'跳ねる脳みそ',contain:true},
+  {src:'assets/deco_balloon.png',label:'気球の子',contain:true},
+  {src:'assets/deco_run.png',label:'走るおじいさん',contain:true},
+  {src:'assets/deco_para.png',label:'パラシュート',contain:true},
+  {src:'assets/deco_wheel.png',label:'車いすの子',contain:true}
+];
+LIB.forEach(it=>{
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML=`<div class="th${it.contain?' contain':''}" style="background-image:url('${it.src}')"></div>
+  <div class="nm">${it.label}</div><a href="${it.src}" download>ダウンロード</a>`;
+  $('libGrid').appendChild(d);
+});
+function saveDrive(){localStorage.setItem('nfs_driveUrl',$('driveUrl').value);toast('保存しました');}
+function openDrive(){
+  const u=$('driveUrl').value.trim();
+  if(!u)return toast('まずフォルダのURLを貼って保存してください');
+  window.open(u,'_blank');
+}
+/* 初期描画 */
+window.addEventListener('load',()=>{syncPosRow();draw();});
+window.addEventListener('resize',()=>{resizeCanvasPreview();});
+</script>
+</body>
+</html>
