@@ -69,7 +69,8 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .bars .row.hi .bar i{background:var(--red)}
 .bars .row b{text-align:right;font-family:"Zen Maru Gothic"}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:7mm}
-.shots figure{height:44mm}
+.shots figure{height:38mm}
+.cols{columns:2;column-gap:8mm}.cols p+p{margin-top:2mm}.cols .by{text-align:right;font-size:8.5pt}
 .voices{margin-top:9mm;display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
 .voices blockquote{font:500 9.5pt/1.75 "Shippori Mincho",serif;border-top:.5mm solid var(--red);padding-top:3mm}
 .voices cite{display:block;font:500 7.5pt/1.5 "Zen Kaku Gothic New";color:var(--sub);margin-top:2mm;font-style:normal}
@@ -79,12 +80,16 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .sect{display:flex;align-items:baseline;gap:4mm;border-bottom:.5mm solid var(--ink);padding-bottom:2mm;margin-bottom:7mm}
 .sect h2{font-size:19pt}
 .sect span{font-size:8.5pt;color:var(--sub)}
-.art{display:grid;grid-template-columns:78mm 1fr;gap:8mm;margin-bottom:10mm}
-.art.flip{grid-template-columns:1fr 78mm}
+.art{display:grid;grid-template-columns:66mm 1fr;gap:7mm;margin-bottom:7mm;padding-bottom:7mm;border-bottom:.2mm solid var(--line)}
+.art:last-child{border-bottom:0}
+.art.solo{grid-template-columns:1fr}
+.album h3{font-size:12pt;margin-bottom:3mm}.album>div{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:42mm 42mm;gap:3mm}.album figure:first-child{grid-row:span 2}
+.art.flip{grid-template-columns:1fr 66mm}
 .art.flip figure{order:2}
-.art figure .img{height:62mm}
+.art figure .img{height:50mm}
 .art .team{font:700 8.5pt/1 "Zen Maru Gothic";color:var(--red);margin-bottom:2mm}
-.art h3{font-size:14pt;margin-bottom:3mm}
+.art h3{font-size:13pt;margin-bottom:2mm}
+.art p{font-size:9.3pt;line-height:1.8}
 .art p+p{margin-top:1.6mm}
 .art .by{text-align:right;font-size:8.5pt;margin-top:2mm}
 
@@ -185,7 +190,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 <!-- 4 特集つづき -->
 <section class="page">{{ draft|safe }}
   <div class="feat2">
-    <div class="grid">
+    {% if feature.chart %}<div class="grid">
       <div>
         <h3>{{ feature.chart_title }}</h3>
         <div class="bars">{% set mx = feature.chart|map(attribute='value')|max if feature.chart else 1 %}
@@ -194,35 +199,36 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
         {% if feature.chart_note %}<p class="cap">{{ feature.chart_note }}</p>{% endif %}
       </div>
       <div>{% for p in feature.body2 %}<p{% if not loop.first %} style="margin-top:2mm"{% endif %}>{{ p }}</p>{% endfor %}</div>
-    </div>
+    </div>{% else %}<div class="cols">{% for p in feature.body2 %}<p>{{ p }}</p>{% endfor %}{% if feature.byline %}<p class="by">（{{ feature.byline }} 記）</p>{% endif %}</div>{% endif %}
     <div class="shots">{% for s in feature.shots %}<figure><div style="height:100%">{{ photo(s.src, s.alt) }}</div></figure>{% endfor %}</div>
     {% if feature.voices %}<div class="voices">{% for v in feature.voices %}<blockquote>{{ v.text }}<cite>{{ v.who }}</cite></blockquote>{% endfor %}</div>{% endif %}
   </div>
   {{ folio(4) }}
 </section>
 
-<!-- 各班（2本ずつ） -->
-{% for chunk in teams|batch(2) %}
+<!-- 各班（3本ずつ） -->
+{% for chunk in teams|batch(3) %}
 <section class="page">{{ draft|safe }}
   <div class="teams">
     {% if loop.first %}<div class="sect"><h2>各班から</h2><span>メンバーが書いた、この3か月</span></div>{% endif %}
     {% set outer = loop.index0 %}
     {% for a in chunk %}
-    <article class="art{% if loop.index0 % 2 %} flip{% endif %}">
-      <figure><div class="img">{{ photo(a.photo, a.photo_alt) }}</div>{% if a.caption %}<p class="cap">{{ a.caption }}</p>{% endif %}</figure>
+    <article class="art{% if not a.photo %} solo{% elif loop.index0 % 2 %} flip{% endif %}">
+      {% if a.photo %}<figure><div class="img">{{ photo(a.photo, a.photo_alt) }}</div>{% if a.caption %}<p class="cap">{{ a.caption }}</p>{% endif %}</figure>{% endif %}
       <div>
         <p class="team">{{ a.team }}</p>
         <h3>{{ a.title }}</h3>
         {% for p in a.body %}<p>{{ p }}</p>{% endfor %}
-        <p class="by">（{{ a.writer }} 記）</p>
+        {% if a.writer %}<p class="by">（{{ a.writer }} 記）</p>{% endif %}
       </div>
     </article>
     {% endfor %}
+    {% if loop.last and album %}<div class="album"><h3>{{ album.title }}</h3><div>{% for s in album.photos %}<figure>{{ photo(s.src, s.alt) }}</figure>{% endfor %}</div></div>{% endif %}
   </div>
   {{ folio(5 + loop.index0) }}
 </section>
 {% endfor %}
-{% set p_after = 5 + ((teams|length + 1) // 2) %}
+{% set p_after = 5 + ((teams|length + 2) // 3) %}
 
 <!-- できごと -->
 <section class="page">{{ draft|safe }}
