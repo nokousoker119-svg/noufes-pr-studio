@@ -189,7 +189,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
       <div>
         <h3>{{ feature.chart_title }}</h3>
         <div class="bars">{% set mx = feature.chart|map(attribute='value')|max if feature.chart else 1 %}
-        {% for r in feature.chart %}<div class="row{% if r.hi %} hi{% endif %}"><span>{{ r.label }}</span><div class="bar"><i style="width:{{ (r.value / mx * 100)|round(1) }}%"></i></div><b>{{ r.display or r.value }}</b></div>{% endfor %}
+        {% for r in feature.chart %}<div class="row{% if r.get('hi') %} hi{% endif %}"><span>{{ r.label }}</span><div class="bar"><i style="width:{{ (r.value / mx * 100)|round(1) }}%"></i></div><b>{{ r.get('display') or r.value }}</b></div>{% endfor %}
         </div>
         {% if feature.chart_note %}<p class="cap">{{ feature.chart_note }}</p>{% endif %}
       </div>
