@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{{ issue.title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--y:#FFDE3B;--y2:#FFF3B0;--ink:#231815;--sub:#6b625c;--red:#E1442B;--line:#e6dfd6;--paper:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{font:500 10pt/1.85 "Zen Kaku Gothic New","IPAGothic",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:900;line-height:1.2}
+.page{width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;margin:0 auto 8mm;page-break-after:always;break-after:page}
+@media print{html,body{background:none}.page{margin:0}}
+.folio{position:absolute;bottom:9mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--sub);border-top:.3mm solid var(--line);padding-top:2mm}
+.ph{background:repeating-linear-gradient(135deg,#f3eee7 0 6px,#ebe4da 6px 12px);display:flex;align-items:center;justify-content:center;color:#a39788;font-size:9pt;text-align:center;padding:4mm;width:100%;height:100%}
+.cap{font-size:7.5pt;color:var(--sub);margin-top:1.5mm;line-height:1.5}
+.draft{position:absolute;top:5mm;right:6mm;background:var(--red);color:#fff;font-size:7pt;padding:.6mm 2.4mm;border-radius:1mm;z-index:9}
+
+/* 表紙 */
+.cover .photo{position:absolute;inset:0 0 34% 0}
+.cover .mast{position:absolute;top:12mm;left:14mm;right:14mm;display:flex;justify-content:space-between;align-items:flex-start;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.35)}
+.cover .mast b{font:900 15pt/1 "Zen Maru Gothic";letter-spacing:.05em}
+.cover .mast span{font-size:8.5pt;text-align:right;line-height:1.5}
+.cover .field{position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--y);padding:11mm 14mm 0;display:grid;grid-template-columns:1.25fr 1fr;gap:9mm}
+.cover .issue{position:absolute;top:-17mm;left:14mm;background:var(--red);color:#fff;font:900 13pt/1 "Zen Maru Gothic";padding:4mm 5mm;border-radius:1.5mm}
+.cover h1{font-size:30pt;margin-bottom:4mm}
+.cover .lead{font-size:9.5pt;line-height:1.75}
+.cover ol{list-style:none;border-left:.4mm solid var(--ink);padding-left:5mm;align-self:start}
+.cover li{font:700 9.5pt/1.5 "Zen Maru Gothic";padding:1.6mm 0;display:flex;gap:3mm}
+.cover li i{font-style:normal;color:var(--red);min-width:6mm}
+.cover .from{position:absolute;bottom:7mm;left:14mm;right:14mm;font-size:7.5pt;display:flex;justify-content:space-between}
+
+/* 代表コラム（縦書き） */
+.column{display:grid;grid-template-columns:1fr 62mm;height:100%}
+.column .tate{writing-mode:vertical-rl;padding:20mm 16mm 22mm 10mm;font:500 10.5pt/2.05 "Shippori Mincho","IPAMincho",serif;text-align:justify}
+.column .tate h2{font:900 21pt/1.35 "Zen Maru Gothic";margin-left:8mm}
+.column .tate p{text-indent:1em}
+.column .tate .sig{text-indent:0;margin-top:4em;font-family:"Zen Kaku Gothic New";font-size:9pt;line-height:1.8}
+.column aside{background:var(--y2);padding:20mm 9mm 22mm;display:flex;flex-direction:column;gap:5mm}
+.column aside .face{height:62mm}
+.column aside h3{font-size:11pt;border-bottom:.4mm solid var(--ink);padding-bottom:1.5mm}
+.column aside ol{list-style:none;font-size:9pt}
+.column aside li{display:flex;justify-content:space-between;gap:3mm;padding:1.3mm 0;border-bottom:.2mm dotted #bfb29a}
+
+/* 特集 */
+.feat .hero{height:128mm}
+.feat .head{padding:9mm 16mm 0;display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.feat .kicker{display:inline-block;background:var(--red);color:#fff;font:700 9pt/1 "Zen Maru Gothic";padding:1.8mm 3mm;border-radius:1mm;margin-bottom:3mm}
+.feat h2{font-size:25pt}
+.feat .meta{font-size:8.5pt;color:var(--sub);margin-top:3mm;line-height:1.7}
+.feat .body p+p{margin-top:2mm}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:7mm 16mm 0;border-top:.5mm solid var(--ink);border-bottom:.5mm solid var(--ink)}
+.nums div{padding:3mm 3mm 3.5mm;border-left:.2mm solid var(--line)}
+.nums div:first-child{border-left:0}
+.nums b{display:block;font:900 23pt/1.1 "Zen Maru Gothic"}
+.nums b small{font-size:10pt;margin-left:.6mm}
+.nums span{font-size:8pt;color:var(--sub)}
+.feat2{padding:16mm 16mm 0}
+.feat2 h3{font-size:14pt;margin-bottom:3mm}
+.feat2 .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:8mm}
+.bars .row{display:grid;grid-template-columns:30mm 1fr 14mm;align-items:center;gap:3mm;font-size:8.5pt;margin-bottom:2.2mm}
+.bars .bar{height:5mm;background:#f1ebe2;border-radius:1mm;overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--ink)}
+.bars .row.hi .bar i{background:var(--red)}
+.bars .row b{text-align:right;font-family:"Zen Maru Gothic"}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:7mm}
+.shots figure{height:44mm}
+.voices{margin-top:9mm;display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.voices blockquote{font:500 9.5pt/1.75 "Shippori Mincho",serif;border-top:.5mm solid var(--red);padding-top:3mm}
+.voices cite{display:block;font:500 7.5pt/1.5 "Zen Kaku Gothic New";color:var(--sub);margin-top:2mm;font-style:normal}
+
+/* 各班 */
+.teams{padding:16mm 16mm 0}
+.sect{display:flex;align-items:baseline;gap:4mm;border-bottom:.5mm solid var(--ink);padding-bottom:2mm;margin-bottom:7mm}
+.sect h2{font-size:19pt}
+.sect span{font-size:8.5pt;color:var(--sub)}
+.art{display:grid;grid-template-columns:78mm 1fr;gap:8mm;margin-bottom:10mm}
+.art.flip{grid-template-columns:1fr 78mm}
+.art.flip figure{order:2}
+.art figure .img{height:62mm}
+.art .team{font:700 8.5pt/1 "Zen Maru Gothic";color:var(--red);margin-bottom:2mm}
+.art h3{font-size:14pt;margin-bottom:3mm}
+.art p+p{margin-top:1.6mm}
+.art .by{text-align:right;font-size:8.5pt;margin-top:2mm}
+
+/* できごと */
+.events{padding:16mm 16mm 0}
+.mon{display:grid;grid-template-columns:24mm 1fr;border-top:.3mm solid var(--line);padding:4mm 0}
+.mon>b{font:900 26pt/1 "Zen Maru Gothic"}
+.mon>b small{font-size:10pt}
+.ev{display:grid;grid-template-columns:18mm 1fr;gap:3mm;padding:1.6mm 0}
+.ev time{font:700 8.5pt/1.7 "Zen Maru Gothic";color:var(--red)}
+.ev h4{font:700 10pt/1.5 "Zen Maru Gothic"}
+.ev p{font-size:8.8pt;line-height:1.7;color:#3d3530}
+
+/* お役立ち */
+.tips{padding:16mm 16mm 0}
+.tips .box{background:var(--y);border-radius:3mm;padding:8mm 9mm;display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-bottom:8mm}
+.tips .box h3{font-size:16pt;grid-column:1/-1;margin-bottom:-3mm}
+.tips .box .lead{grid-column:1/-1;font-size:9.5pt}
+.tips ul{list-style:none}
+.tips li{padding:2.2mm 0 2.2mm 7mm;border-bottom:.2mm solid rgba(35,24,21,.25);position:relative;font-size:9.3pt;line-height:1.65}
+.tips li:before{content:"";position:absolute;left:0;top:3.6mm;width:3.6mm;height:3.6mm;border:.45mm solid var(--ink);border-radius:.6mm;background:#fff}
+.tips li b{font-family:"Zen Maru Gothic"}
+.tips .two{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.tips .two h3{font-size:13pt;margin-bottom:2mm}
+.tips .src{font-size:7.5pt;color:var(--sub);margin-top:6mm;line-height:1.6}
+
+/* 裏表紙 */
+.back .top{height:52%;background:var(--ink);color:#fff;padding:18mm 16mm;display:grid;grid-template-columns:1.1fr 1fr;gap:10mm}
+.back .top h2{font-size:24pt;color:var(--y);margin:3mm 0 5mm}
+.back .top .date{font:900 15pt/1.4 "Zen Maru Gothic"}
+.back .top p{font-size:9.5pt;line-height:1.8}
+.back .top figure{height:100%;min-height:80mm}
+.back .top .kicker{display:inline-block;background:var(--red);font:700 9pt/1 "Zen Maru Gothic";padding:1.8mm 3mm;border-radius:1mm}
+.back .bottom{padding:12mm 16mm;display:grid;grid-template-columns:1.3fr 1fr;gap:10mm}
+.back .bottom h3{font-size:13pt;margin-bottom:3mm}
+.back .links div{display:grid;grid-template-columns:30mm 1fr;font-size:8.8pt;padding:1.8mm 0;border-bottom:.2mm solid var(--line)}
+.back .links b{font-family:"Zen Maru Gothic"}
+.back .org{position:absolute;bottom:10mm;left:16mm;right:16mm;font-size:8pt;color:var(--sub);display:flex;justify-content:space-between;align-items:flex-end}
+.back .org b{font:900 11pt "Zen Maru Gothic";color:var(--ink)}
+</style>
+</head>
+<body>
+{% macro photo(src, alt) -%}
+{%- if src %}<img src="{{ src }}" alt="{{ alt }}">{% else %}<div class="ph">写真待ち<br>{{ alt }}</div>{% endif -%}
+{%- endmacro %}
+{% macro folio(n) -%}
+<div class="folio"><span>{{ issue.name }}　{{ issue.label }}</span><span>{{ n }}</span></div>
+{%- endmacro %}
+{% set draft = '<div class="draft">確認用</div>' if issue.draft else '' %}
+
+<!-- 1 表紙 -->
+<section class="page cover">{{ draft|safe }}
+  <div class="photo">{{ photo(cover.photo, cover.photo_alt) }}</div>
+  <div class="mast"><b>{{ issue.name }}</b><span>{{ issue.period }}<br>脳フェスサポーター限定</span></div>
+  <div class="field">
+    <div class="issue">{{ issue.label }}</div>
+    <div>
+      <h1>{{ cover.headline }}</h1>
+      <p class="lead">{{ cover.lead }}</p>
+    </div>
+    <ol>{% for t in toc %}<li><i>{{ t.page }}</i>{{ t.title }}</li>{% endfor %}</ol>
+  </div>
+  <div class="from"><span>NPO法人ぼこでこ／一般社団法人脳フェス実行委員会</span><span>{{ issue.date }} 発行</span></div>
+</section>
+
+<!-- 2 代表コラム -->
+<section class="page">{{ draft|safe }}
+  <div class="column">
+    <div class="tate">
+      <h2>{{ column.title }}</h2>
+      {% for p in column.body %}<p>{{ p }}</p>{% endfor %}
+      <p class="sig">{{ column.sign }}</p>
+    </div>
+    <aside>
+      <div class="face">{{ photo(column.photo, column.photo_alt) }}</div>
+      <h3>この号の中身</h3>
+      <ol>{% for t in toc %}<li><span>{{ t.title }}</span><b>{{ t.page }}</b></li>{% endfor %}</ol>
+    </aside>
+  </div>
+  {{ folio(2) }}
+</section>
+
+<!-- 3 特集 -->
+<section class="page feat">{{ draft|safe }}
+  <div class="hero">{{ photo(feature.hero, feature.hero_alt) }}</div>
+  <div class="head">
+    <div>
+      <span class="kicker">{{ feature.kicker }}</span>
+      <h2>{{ feature.title }}</h2>
+      <p class="meta">{% for m in feature.meta %}{{ m }}<br>{% endfor %}</p>
+    </div>
+    <div class="body">{% for p in feature.body %}<p>{{ p }}</p>{% endfor %}</div>
+  </div>
+  <div class="nums">{% for n in feature.numbers %}<div><b>{{ n.value }}<small>{{ n.unit }}</small></b><span>{{ n.label }}</span></div>{% endfor %}</div>
+  {{ folio(3) }}
+</section>
+
+<!-- 4 特集つづき -->
+<section class="page">{{ draft|safe }}
+  <div class="feat2">
+    <div class="grid">
+      <div>
+        <h3>{{ feature.chart_title }}</h3>
+        <div class="bars">{% set mx = feature.chart|map(attribute='value')|max if feature.chart else 1 %}
+        {% for r in feature.chart %}<div class="row{% if r.hi %} hi{% endif %}"><span>{{ r.label }}</span><div class="bar"><i style="width:{{ (r.value / mx * 100)|round(1) }}%"></i></div><b>{{ r.display or r.value }}</b></div>{% endfor %}
+        </div>
+        {% if feature.chart_note %}<p class="cap">{{ feature.chart_note }}</p>{% endif %}
+      </div>
+      <div>{% for p in feature.body2 %}<p{% if not loop.first %} style="margin-top:2mm"{% endif %}>{{ p }}</p>{% endfor %}</div>
+    </div>
+    <div class="shots">{% for s in feature.shots %}<figure><div style="height:100%">{{ photo(s.src, s.alt) }}</div></figure>{% endfor %}</div>
+    {% if feature.voices %}<div class="voices">{% for v in feature.voices %}<blockquote>{{ v.text }}<cite>{{ v.who }}</cite></blockquote>{% endfor %}</div>{% endif %}
+  </div>
+  {{ folio(4) }}
+</section>
+
+<!-- 各班（2本ずつ） -->
+{% for chunk in teams|batch(2) %}
+<section class="page">{{ draft|safe }}
+  <div class="teams">
+    {% if loop.first %}<div class="sect"><h2>各班から</h2><span>メンバーが書いた、この3か月</span></div>{% endif %}
+    {% set outer = loop.index0 %}
+    {% for a in chunk %}
+    <article class="art{% if loop.index0 % 2 %} flip{% endif %}">
+      <figure><div class="img">{{ photo(a.photo, a.photo_alt) }}</div>{% if a.caption %}<p class="cap">{{ a.caption }}</p>{% endif %}</figure>
+      <div>
+        <p class="team">{{ a.team }}</p>
+        <h3>{{ a.title }}</h3>
+        {% for p in a.body %}<p>{{ p }}</p>{% endfor %}
+        <p class="by">（{{ a.writer }} 記）</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {{ folio(5 + loop.index0) }}
+</section>
+{% endfor %}
+{% set p_after = 5 + ((teams|length + 1) // 2) %}
+
+<!-- できごと -->
+<section class="page">{{ draft|safe }}
+  <div class="events">
+    <div class="sect"><h2>{{ events.title }}</h2><span>{{ events.sub }}</span></div>
+    {% for m in events.months %}
+    <div class="mon"><b>{{ m.month }}<small>月</small></b>
+      <div>{% for e in m['items'] %}<div class="ev"><time>{{ e.date }}</time><div><h4>{{ e.title }}</h4><p>{{ e.text }}</p></div></div>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {{ folio(p_after) }}
+</section>
+
+<!-- お役立ち -->
+<section class="page">{{ draft|safe }}
+  <div class="tips">
+    <div class="sect"><h2>{{ tips.title }}</h2><span>{{ tips.sub }}</span></div>
+    <div class="box">
+      <h3>{{ tips.main.title }}</h3>
+      <p class="lead">{{ tips.main.lead }}</p>
+      {% for col in tips.main['items']|slice(2) %}<ul>{% for i in col %}<li><b>{{ i.head }}</b>　{{ i.text }}</li>{% endfor %}</ul>{% endfor %}
+    </div>
+    <div class="two">{% for s in tips.subs %}
+      <div><h3>{{ s.title }}</h3>{% for p in s.body %}<p{% if not loop.first %} style="margin-top:1.6mm"{% endif %}>{{ p }}</p>{% endfor %}</div>
+    {% endfor %}</div>
+    <p class="src">{% for s in tips.sources %}{{ s }}<br>{% endfor %}</p>
+  </div>
+  {{ folio(p_after + 1) }}
+</section>
+
+<!-- 裏表紙 -->
+<section class="page back">{{ draft|safe }}
+  <div class="top">
+    <div>
+      <span class="kicker">{{ next.kicker }}</span>
+      <h2>{{ next.title }}</h2>
+      <p class="date">{{ next.date }}</p>
+      <p style="margin:2mm 0 5mm">{{ next.place }}</p>
+      {% for p in next.body %}<p>{{ p }}</p>{% endfor %}
+    </div>
+    <figure>{{ photo(next.photo, next.photo_alt) }}</figure>
+  </div>
+  <div class="bottom">
+    <div><h3>{{ thanks.title }}</h3>{% for p in thanks.body %}<p{% if not loop.first %} style="margin-top:2mm"{% endif %}>{{ p }}</p>{% endfor %}</div>
+    <div class="links"><h3>お問い合わせ・リンク</h3>{% for l in links %}<div><b>{{ l.label }}</b><span>{{ l.value }}</span></div>{% endfor %}</div>
+  </div>
+  <div class="org"><div><b>{{ issue.name }}　{{ issue.label }}</b><br>発行　NPO法人ぼこでこ／一般社団法人脳フェス実行委員会　{{ issue.date }}</div><span>このPDFはサポーターの皆さま限定です。転送・SNSへの掲載はご遠慮ください。</span></div>
+</section>
+</body>
+</html>

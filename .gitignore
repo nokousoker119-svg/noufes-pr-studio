@@ -1,0 +1,3 @@
+# 号ごとの記事・写真・PDF は公開リポジトリに置かない（Google ドライブで保管）
+report/issues/
+__pycache__/
