@@ -7,3 +7,5 @@
   - KNOCK（https://knock.bokodeko.or.jp/）は別もの。混同しない。
 - 音声入力の誤変換に注意：「単下肢装具」→短下肢装具、「ノックザック」→Knock the Egg、「候補」→投稿、「Google Home」→Googleフォーム、「下が保存」→下書き保存。
 - 人名・会社名（例：「ベリー」）が出たら、まずカレンダーとメールで文脈を確認してから答える。
+- Gmailコネクタ（create_draft / update_draft）は、本文中のURLをすべて https://www.google.com/url?q=...&ust=... に書き換えて保存する（http無し・HTMLのaタグでも同じ）。期限付きで「リダイレクトの警告」が出る原因。
+  - 対策：リンクは本文に入れず【★ここにリンクを貼り付け★】と置き、ユーザーに手で貼ってもらう。下書きを作ったら get_draft でURLを確認する。
