@@ -99,6 +99,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .art:last-child{border-bottom:0}
 .art.solo{grid-template-columns:1fr}
 .album h3{font-size:12pt;margin-bottom:3mm}.album>div{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:42mm 42mm;gap:3mm}.album figure:first-child{grid-row:span 2}
+.album.big>div{grid-template-rows:64mm 64mm}
 .art.flip{grid-template-columns:1fr 66mm}
 .art.flip figure{order:2}
 .art figure .img{height:50mm}
@@ -157,6 +158,8 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 {% macro ill(slot) -%}
 {%- if illust.get(slot) %}<div class="ill ill-{{ slot }}">{% for s in illust[slot] %}<img src="{{ s }}" alt="">{% endfor %}</div>{% endif -%}
 {%- endmacro %}
+{# 見出しの改行位置は "\n" で指定する #}
+{% macro br(t) -%}{% for l in t.split('\n') %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}{%- endmacro %}
 {% macro folio(n) -%}
 <div class="folio"><span>{{ issue.name }}　{{ issue.label }}</span><span>{{ n }}</span></div>
 {%- endmacro %}
@@ -170,7 +173,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
     {{ ill('cover') }}
     <div class="issue">{{ issue.label }}</div>
     <div>
-      <h1>{{ cover.headline }}</h1>
+      <h1>{{ br(cover.headline) }}</h1>
       <p class="lead">{{ cover.lead }}</p>
     </div>
     <ol>{% for t in toc %}<li><i>{{ t.page }}</i>{{ t.title }}</li>{% endfor %}</ol>
@@ -183,7 +186,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
   <div class="column">
     <div class="yoko">
       <span class="kick">代表コラム</span>
-      <h2>{{ column.title }}</h2>
+      <h2>{{ br(column.title) }}</h2>
       {% for p in column.body %}<p>{{ p }}</p>{% endfor %}
       <p class="sig">{{ column.sign }}</p>
       {{ ill('column') }}
@@ -204,7 +207,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
   <div class="head">
     <div>
       <span class="kicker">{{ feature.kicker }}</span>
-      <h2>{{ feature.title }}</h2>
+      <h2>{{ br(feature.title) }}</h2>
       <p class="meta">{% for m in feature.meta %}{{ m }}<br>{% endfor %}</p>
     </div>
     <div class="body">{% for p in feature.body %}<p>{{ p }}</p>{% endfor %}</div>
@@ -250,7 +253,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
       </div>
     </article>
     {% endfor %}
-    {% if loop.last and album %}<div class="album"><h3>{{ album.title }}{% if album.get('credit') %}<small class="cr">{{ album.credit }}</small>{% endif %}</h3><div>{% for s in album.photos %}<figure>{{ photo(s.src, s.alt) }}</figure>{% endfor %}</div></div>{% endif %}
+    {% if loop.last and album %}<div class="album{% if chunk|length < 2 %} big{% endif %}"><h3>{{ album.title }}{% if album.get('credit') %}<small class="cr">{{ album.credit }}</small>{% endif %}</h3><div>{% for s in album.photos %}<figure>{{ photo(s.src, s.alt) }}</figure>{% endfor %}</div></div>{% endif %}
   </div>
   {{ folio(5 + loop.index0) }}
 </section>
