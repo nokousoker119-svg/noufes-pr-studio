@@ -39,7 +39,7 @@ def build(issue_dir: Path, preview: bool) -> Path:
     def fix(node):
         if isinstance(node, dict):
             for k, v in node.items():
-                if isinstance(v, str) and (k in ("photo", "hero", "src")):
+                if isinstance(v, str) and (k in ("photo", "photo2", "hero", "src", "img")):
                     f = issue_dir / v
                     node[k] = "../" + v if v and f.is_file() else ""
                 else:

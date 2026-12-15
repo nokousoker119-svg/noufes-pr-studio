@@ -95,7 +95,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .sect{display:flex;align-items:baseline;gap:4mm;border-bottom:.5mm solid var(--ink);padding-bottom:2mm;margin-bottom:7mm}
 .sect h2{font-size:19pt}
 .sect span{font-size:8.5pt;color:var(--sub)}
-.art{display:grid;grid-template-columns:66mm 1fr;gap:7mm;margin-bottom:7mm;padding-bottom:7mm;border-bottom:.2mm solid var(--line)}
+.art{display:grid;grid-template-columns:66mm 1fr;gap:7mm;margin-bottom:5.5mm;padding-bottom:5.5mm;border-bottom:.2mm solid var(--line)}
 .art:last-child{border-bottom:0}
 .art.solo{grid-template-columns:1fr}
 .album h3{font-size:12pt;margin-bottom:3mm}.album>div{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:42mm 42mm;gap:3mm}.album figure:first-child{grid-row:span 2}
@@ -103,6 +103,9 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .art.flip{grid-template-columns:1fr 66mm}
 .art.flip figure{order:2}
 .art figure .img{height:50mm}
+.art.fr{grid-template-columns:50mm 1fr}.art.fr.flip{grid-template-columns:1fr 50mm}
+.art figure .img.free{height:auto}.art figure .img.free img{height:auto}
+.art.duo{grid-template-columns:90mm 1fr}.art.duo.flip{grid-template-columns:1fr 90mm}.art.duo .img{height:43mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
 .art .team{font:700 8.5pt/1 "Zen Maru Gothic";color:var(--red);margin-bottom:2mm}
 .art h3{font-size:13pt;margin-bottom:2mm}
 .art p{font-size:9.3pt;line-height:1.8}
@@ -115,6 +118,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .mon>b{font:900 26pt/1 "Zen Maru Gothic"}
 .mon>b small{font-size:10pt}
 .ev{display:grid;grid-template-columns:18mm 1fr;gap:3mm;padding:1.1mm 0}
+.ev.wi{grid-template-columns:18mm 1fr 15mm}.ev.wi figure{height:15mm}
 .ev time{font:700 8.5pt/1.7 "Zen Maru Gothic";color:var(--red)}
 .ev h4{font:700 10pt/1.5 "Zen Maru Gothic"}
 .ev p{font-size:8.8pt;line-height:1.7;color:#3d3530}
@@ -243,8 +247,8 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
     {% if loop.first %}{{ ill('teams') }}<div class="sect"><h2>各班から</h2><span>メンバーが書いた、この3か月</span></div>{% endif %}
     {% set outer = loop.index0 %}
     {% for a in chunk %}
-    <article class="art{% if not a.photo %}{% if a.get('illust') %} il{% else %} solo{% endif %}{% elif loop.index0 % 2 %} flip{% endif %}">
-      {% if a.photo %}<figure><div class="img">{{ photo(a.photo, a.photo_alt) }}</div>{% if a.caption %}<p class="cap">{{ a.caption }}</p>{% endif %}</figure>{% elif a.get('illust') %}<figure><img src="{{ a.illust[0] }}" alt=""></figure>{% endif %}
+    <article class="art{% if a.get('photo2') %} duo{% endif %}{% if a.get('free') %} fr{% endif %}{% if not a.photo %}{% if a.get('illust') %} il{% else %} solo{% endif %}{% elif loop.index0 % 2 %} flip{% endif %}">
+      {% if a.photo %}<figure><div class="img{% if a.get('free') %} free{% endif %}">{{ photo(a.photo, a.photo_alt) }}{% if a.get('photo2') %}{{ photo(a.photo2, '') }}{% endif %}</div>{% if a.caption %}<p class="cap">{{ a.caption }}</p>{% endif %}</figure>{% elif a.get('illust') %}<figure><img src="{{ a.illust[0] }}" alt=""></figure>{% endif %}
       <div>
         <p class="team">{{ a.team }}</p>
         <h3>{{ a.title }}</h3>
@@ -266,7 +270,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
     {{ ill('events') }}<div class="sect"><h2>{{ events.title }}</h2><span>{{ events.sub }}</span></div>
     {% for m in events.months %}
     <div class="mon"><b>{{ m.month }}<small>月</small></b>
-      <div>{% for e in m['items'] %}<div class="ev"><time>{{ e.date }}</time><div><h4>{{ e.title }}</h4><p>{{ e.text }}</p></div></div>{% endfor %}</div>
+      <div>{% for e in m['items'] %}<div class="ev{% if e.get('img') %} wi{% endif %}"><time>{{ e.date }}</time><div><h4>{{ e.title }}</h4><p>{{ e.text }}</p></div>{% if e.get('img') %}<figure>{{ photo(e.img, e.title) }}</figure>{% endif %}</div>{% endfor %}</div>
     </div>
     {% endfor %}
     {% if memorial %}<div class="memo"><div>{% if memorial.get('photo') %}<div class="pf">{{ photo(memorial.photo, memorial.get('photo_alt','')) }}</div>{% endif %}<h3>{{ memorial.title }}</h3></div><div>{% for p in memorial.body %}<p>{{ p }}</p>{% endfor %}<p class="by">{{ memorial.sign }}</p></div></div>{% endif %}
