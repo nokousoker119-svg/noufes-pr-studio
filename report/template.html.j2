@@ -95,14 +95,17 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 
 /* できごと */
 .events{padding:16mm 16mm 0}
-.mon{display:grid;grid-template-columns:24mm 1fr;border-top:.3mm solid var(--line);padding:4mm 0}
+.mon{display:grid;grid-template-columns:24mm 1fr;border-top:.3mm solid var(--line);padding:3mm 0}
 .mon>b{font:900 26pt/1 "Zen Maru Gothic"}
 .mon>b small{font-size:10pt}
-.ev{display:grid;grid-template-columns:18mm 1fr;gap:3mm;padding:1.6mm 0}
+.ev{display:grid;grid-template-columns:18mm 1fr;gap:3mm;padding:1.1mm 0}
 .ev time{font:700 8.5pt/1.7 "Zen Maru Gothic";color:var(--red)}
 .ev h4{font:700 10pt/1.5 "Zen Maru Gothic"}
 .ev p{font-size:8.8pt;line-height:1.7;color:#3d3530}
 
+.memo{margin-top:5mm;border-top:.5mm solid var(--ink);border-bottom:.5mm solid var(--ink);padding:6mm 2mm;display:grid;grid-template-columns:38mm 1fr;gap:5mm}
+.memo h3{font:700 14pt/1.4 "Shippori Mincho",serif;white-space:nowrap}
+.memo p{font:500 9.2pt/1.85 "Shippori Mincho",serif}.memo p+p{margin-top:1.5mm}.memo .by{text-align:right;font-size:8.5pt}
 /* お役立ち */
 .tips{padding:16mm 16mm 0}
 .tips .box{background:var(--y);border-radius:3mm;padding:8mm 9mm;display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-bottom:8mm}
@@ -239,6 +242,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
       <div>{% for e in m['items'] %}<div class="ev"><time>{{ e.date }}</time><div><h4>{{ e.title }}</h4><p>{{ e.text }}</p></div></div>{% endfor %}</div>
     </div>
     {% endfor %}
+    {% if memorial %}<div class="memo"><h3>{{ memorial.title }}</h3><div>{% for p in memorial.body %}<p>{{ p }}</p>{% endfor %}<p class="by">{{ memorial.sign }}</p></div></div>{% endif %}
   </div>
   {{ folio(p_after) }}
 </section>

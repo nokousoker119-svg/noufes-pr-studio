@@ -50,7 +50,7 @@ def build(issue_dir: Path, preview: bool) -> Path:
     fix(data)
 
     env = Environment(loader=FileSystemLoader(HERE), autoescape=True, undefined=StrictUndefined)
-    html = env.get_template("template.html.j2").render(**{"album": None, **data})
+    html = env.get_template("template.html.j2").render(**{"album": None, "memorial": None, **data})
     html_path = out / "report.html"
     html_path.write_text(html, encoding="utf-8")
 
