@@ -49,6 +49,15 @@ def build(issue_dir: Path, preview: bool) -> Path:
                 fix(v)
     fix(data)
 
+    # イラスト: {"枠名": "k01" または ["k01", "h03"]} → illust/<名前>.png（無いものは除外）
+    def ill(v):
+        names = v if isinstance(v, list) else [v]
+        return ["../illust/%s.png" % n for n in names if (issue_dir / "illust" / ("%s.png" % n)).is_file()]
+    data["illust"] = {k: ill(v) for k, v in data.get("illust", {}).items()}
+    for a in data.get("teams", []):
+        if a.get("illust"):
+            a["illust"] = ill(a["illust"])
+
     env = Environment(loader=FileSystemLoader(HERE), autoescape=True, undefined=StrictUndefined)
     html = env.get_template("template.html.j2").render(**{"album": None, "memorial": None, **data})
     html_path = out / "report.html"
