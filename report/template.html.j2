@@ -146,6 +146,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .back .top .date{font:900 15pt/1.4 "Zen Maru Gothic"}
 .back .top p{font-size:9.5pt;line-height:1.8}
 .back .top figure{height:100%;min-height:80mm}
+.back .top figure.fit img{object-fit:contain;box-shadow:0 2mm 6mm rgba(0,0,0,.35)}
 .back .top .kicker{display:inline-block;background:var(--red);font:700 9pt/1 "Zen Maru Gothic";padding:1.8mm 3mm;border-radius:1mm}
 .back .bottom{padding:12mm 16mm;display:grid;grid-template-columns:1.3fr 1fr;gap:10mm}
 .back .bottom h3{font-size:13pt;margin-bottom:3mm}
@@ -301,12 +302,12 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
   <div class="top">
     <div>
       <span class="kicker">{{ next.kicker }}</span>
-      <h2>{{ next.title }}</h2>
+      <h2>{{ br(next.title) }}</h2>
       <p class="date">{{ next.date }}</p>
       <p style="margin:2mm 0 5mm">{{ next.place }}</p>
       {% for p in next.body %}<p>{{ p }}</p>{% endfor %}
     </div>
-    <figure>{{ photo(next.photo, next.photo_alt) }}</figure>
+    <figure{% if next.get('fit') %} class="fit"{% endif %}>{{ photo(next.photo, next.photo_alt) }}</figure>
   </div>
   <div class="bottom">
     <div><h3>{{ thanks.title }}</h3>{% for p in thanks.body %}<p{% if not loop.first %} style="margin-top:2mm"{% endif %}>{{ p }}</p>{% endfor %}{{ ill('back') }}</div>
