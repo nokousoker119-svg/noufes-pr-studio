@@ -31,6 +31,8 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .ill-sub1,.ill-sub2{float:right;margin:0 0 1mm 3mm}.ill-sub1 img,.ill-sub2 img{height:22mm}
 .ill-back{margin-top:5mm;gap:3mm}.ill-back img{height:24mm}
 .art.il{grid-template-columns:34mm 1fr}.art.il figure{background:var(--cream);border-radius:3mm;height:34mm;display:flex;align-items:center;justify-content:center;padding:2mm}.art.il figure img{object-fit:contain}
+.credit{position:absolute;right:4mm;bottom:3mm;font-size:7pt;color:#fff;text-shadow:0 0 4px rgba(0,0,0,.6)}
+.cr{font:500 7.5pt "Zen Kaku Gothic New";color:var(--sub);margin-left:3mm}
 .draft{position:absolute;top:5mm;right:6mm;background:var(--red);color:#fff;font-size:7pt;padding:.6mm 2.4mm;border-radius:1mm;z-index:9}
 
 /* 表紙 */
@@ -61,7 +63,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 .column aside li{display:flex;justify-content:space-between;gap:3mm;padding:1.3mm 0;border-bottom:.2mm dotted #bfb29a}
 
 /* 特集 */
-.feat .hero{height:128mm}
+.feat .hero{height:128mm;position:relative}
 .feat .head{padding:9mm 16mm 0;display:grid;grid-template-columns:1fr 1fr;gap:9mm}
 .feat .kicker{display:inline-block;background:var(--red);color:#fff;font:700 9pt/1 "Zen Maru Gothic";padding:1.8mm 3mm;border-radius:1mm;margin-bottom:3mm}
 .feat h2{font-size:25pt}
@@ -198,7 +200,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
 
 <!-- 3 特集 -->
 <section class="page feat">{{ draft|safe }}
-  <div class="hero">{{ photo(feature.hero, feature.hero_alt) }}</div>
+  <div class="hero">{{ photo(feature.hero, feature.hero_alt) }}{% if feature.get('credit') %}<span class="credit">{{ feature.credit }}</span>{% endif %}</div>
   <div class="head">
     <div>
       <span class="kicker">{{ feature.kicker }}</span>
@@ -248,7 +250,7 @@ h1,h2,h3,.maru{font-family:"Zen Maru Gothic","IPAGothic",sans-serif;font-weight:
       </div>
     </article>
     {% endfor %}
-    {% if loop.last and album %}<div class="album"><h3>{{ album.title }}</h3><div>{% for s in album.photos %}<figure>{{ photo(s.src, s.alt) }}</figure>{% endfor %}</div></div>{% endif %}
+    {% if loop.last and album %}<div class="album"><h3>{{ album.title }}{% if album.get('credit') %}<small class="cr">{{ album.credit }}</small>{% endif %}</h3><div>{% for s in album.photos %}<figure>{{ photo(s.src, s.alt) }}</figure>{% endfor %}</div></div>{% endif %}
   </div>
   {{ folio(5 + loop.index0) }}
 </section>
